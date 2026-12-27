@@ -1,0 +1,60 @@
+name: Bug report / 缺陷报告
+description: Report a problem on Windows or Android. / 报告 Windows 或 Android 上的问题。
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Vocab Sprint. Please fill in as much detail as you can.
+        感谢协助改进 Vocab Sprint。请尽量填写完整信息。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / 平台
+      description: Where did the problem happen? / 问题出现在哪个平台？
+      options:
+        - Windows
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: App version / 应用版本
+      description: Example / 例如 `v0.1.0`
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: List the exact steps that trigger the problem. / 请列出触发问题的具体步骤。
+      placeholder: |
+        1. Open Vocab Sprint / 打开 Vocab Sprint
+        2. Import a word bank / 导入词库
+        3. Start a 7-word session / 开始 7 词练习
+        4. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 预期行为
+      description: What should have happened? / 本来应该发生什么？
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / 实际行为
+      description: What actually happened? Include error messages if you have them. / 实际发生了什么？如有报错请一并贴上。
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context / 补充信息
+      description: Screenshots, device model, OS version, or sample word-bank snippets. Do not paste copyrighted textbook lists. / 可附截图、设备型号、系统版本或词库片段。请勿粘贴受版权保护的教材词表。
+    validations:
+      required: false

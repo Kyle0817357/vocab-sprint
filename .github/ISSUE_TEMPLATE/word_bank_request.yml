@@ -1,0 +1,62 @@
+name: Word bank request / 词库建议
+description: Suggest or contribute an openly licensed CSV/JSON word bank. / 建议或贡献可公开使用的 CSV/JSON 词库。
+title: "[Word bank]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit **only public or openly licensed** vocabulary. Do not attach copyrighted textbook lists, commercial course banks, or proprietary tutoring materials.
+        请**只提交公开或开放许可**的词汇。请勿附上受版权保护的教材词表、商业课程词库或专有培训资料。
+
+        Accepted formats are documented in the README: CSV with a header row, or JSON with `english` and `chinese` fields.
+        词库格式见 README：带表头的 CSV，或包含 `english` 与 `chinese` 字段的 JSON。
+  - type: dropdown
+    id: contribution_type
+    attributes:
+      label: Contribution type / 贡献类型
+      options:
+        - Suggest a bank for someone else to add / 建议他人添加词库
+        - I can contribute the bank myself / 我可以自己贡献该词库
+    validations:
+      required: true
+  - type: input
+    id: bank_name
+    attributes:
+      label: Bank name / 词库名称
+      placeholder: Everyday classroom English / 日常课堂英语
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format / 格式
+      options:
+        - CSV
+        - JSON
+        - Either / 均可
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License or source / 许可证或来源
+      description: Name the public source or open license, for example CC0, CC BY 4.0, or self-authored. / 请写明公开来源或开放许可证，例如 CC0、CC BY 4.0，或自行编写。
+      placeholder: Self-authored / CC BY 4.0
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Bank details / 词库说明
+      description: Topic, approximate word count, and why it would help learners. You may paste a short openly licensed sample, not a full copyrighted list. / 请说明主题、大约词数，以及对学习者的帮助。可粘贴一小段开放许可样例，不要粘贴完整的受版权词表。
+    validations:
+      required: true
+  - type: checkboxes
+    id: license_ack
+    attributes:
+      label: Open-license confirmation / 开放许可确认
+      options:
+        - label: I confirm this suggestion or contribution uses only public or openly licensed data. / 我确认该建议或贡献仅使用公开或开放许可的数据。
+          required: true
+        - label: I will not submit copyrighted textbook lists or commercial course vocabularies. / 我不会提交受版权保护的教材词表或商业课程词汇。
+          required: true
