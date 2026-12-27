@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kyle0817357.github.io/vocab-sprint/sitemap.xml
