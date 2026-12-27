@@ -92,6 +92,17 @@ A bare JSON array of word objects is also accepted. `english` and `chinese` are 
 
 The bundled sample bank (`assets/wordbanks/sample_open_bank.json`) contains 84 self-authored common English words in 3 units, so 7 / 14 / 28 / 42 / 84 drills work out of the box.
 
+## Download / 下载
+
+Prebuilt packages are published on the [GitHub Releases](https://github.com/Kyle0817357/vocab-sprint/releases) page:
+
+- `vocab-sprint-windows.zip` — unzip and run `vocab_sprint.exe`
+- `vocab-sprint-android.apk` — install on an Android device
+
+预编译安装包发布在 [GitHub Releases](https://github.com/Kyle0817357/vocab-sprint/releases) 页面：下载 Windows 压缩包后运行 `vocab_sprint.exe`，或安装 Android 的 `.apk`。
+
+Maintainers can publish a release by pushing a `v*` tag (for example `v0.1.0`) or by running the **Release** workflow with that tag. The workflow analyzes, tests, builds both packages, and attaches them to the GitHub Release.
+
 ## Build locally / 本地构建
 
 Requirements: Flutter 3.50+ (Dart 3.14+), Android SDK for APK, Visual Studio 2022 with Desktop C++ for Windows.
@@ -118,7 +129,7 @@ assets/wordbanks/    Sample CSV/JSON banks
 assets/fonts/        Noto Sans SC for PDF Chinese
 test/                Unit and widget tests
 android/ windows/    Platform runners
-.github/workflows/   Analyze, test, APK, and Windows zip
+.github/workflows/   Analyze, test, APK, Windows zip, and GitHub Releases
 ```
 
 ## Roadmap / 路线图
