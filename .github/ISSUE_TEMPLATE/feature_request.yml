@@ -1,0 +1,52 @@
+name: Feature or pedagogy request / 功能或教学法建议
+description: Suggest a product improvement or a classroom workflow change. / 提出产品改进或课堂教学流程建议。
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vocab Sprint implements an open 7-28-168 memorization workflow. Feature and pedagogy ideas are welcome.
+        Vocab Sprint 实现公开的 7-28-168 速记流程。欢迎提出功能与教学法建议。
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request type / 建议类型
+      options:
+        - Product feature / 产品功能
+        - Pedagogy or session flow / 教学法或练习流程
+        - Accessibility or bilingual UI / 无障碍或双语界面
+        - Other / 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / 平台
+      multiple: true
+      options:
+        - Windows
+        - Android
+        - Both / 两者
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or teaching need / 问题或教学需求
+      description: What learner, tutor, or classroom need is not covered today? / 目前还不能满足哪类学习者、陪练或课堂需求？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change / 建议方案
+      description: Describe the behavior you want. Keep the request free of third-party tutoring brand names and proprietary course scripts. / 请描述期望行为。请勿包含第三方培训品牌名称或专有课程话术。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / 已考虑的替代方案
+      description: Optional workarounds you already use. / 可选：你目前使用的变通办法。
+    validations:
+      required: false
