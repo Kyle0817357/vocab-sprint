@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vocab_sprint/app.dart';
 import 'package:vocab_sprint/core/shuffle_drill.dart';
 import 'package:vocab_sprint/screens/familiar_filter_screen.dart';
+import 'package:vocab_sprint/screens/report_settings_screen.dart';
 import 'package:vocab_sprint/screens/review_screen.dart';
 import 'package:vocab_sprint/screens/session_screen.dart';
 import 'package:vocab_sprint/screens/shuffle_screen.dart';
 import 'package:vocab_sprint/screens/word_check_screen.dart';
+import 'package:vocab_sprint/screens/wordbank_manager_screen.dart';
 import 'package:vocab_sprint/services/speech_service.dart';
 import 'package:vocab_sprint/theme/app_theme.dart';
 
@@ -78,7 +80,41 @@ void main() {
       await pumpApp(tester, size);
       await tester.tap(find.text('打印').last);
       await tester.pumpAndSettle();
-      expect(find.text('打印'), findsWidgets);
+      expect(find.text('打印中心'), findsOneWidget);
+      expect(find.byKey(const Key('print-preview-card')), findsOneWidget);
+      expectNoOverflow(tester);
+    });
+
+    testWidgets('wordbank manager has no overflow at $label', (tester) async {
+      await setViewport(tester, size);
+      final controller = await seededController();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: WordbankManagerScreen(controller: controller),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('wordbank-manager')), findsOneWidget);
+      expect(find.text('下载 CSV 模板'), findsOneWidget);
+      expectNoOverflow(tester);
+    });
+
+    testWidgets('report settings has no overflow at $label', (tester) async {
+      await setViewport(tester, size);
+      final controller = await seededController();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: ReportSettingsScreen(
+            controller: controller,
+            speech: SilentSpeechService(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('report-settings')), findsOneWidget);
+      expect(find.text('全部加入强化复习'), findsOneWidget);
       expectNoOverflow(tester);
     });
   }

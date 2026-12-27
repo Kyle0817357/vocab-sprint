@@ -202,7 +202,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
         ),
         const SizedBox(height: 12),
         OutlinedButton(
-          onPressed: () => setState(() => _revealed = true),
+          onPressed: () async {
+            setState(() => _revealed = true);
+            if (widget.controller.speechSettings.autoPlayOnReveal) {
+              await widget.speech.speak(word);
+            }
+          },
           child: Text(_revealed ? '已显示答案' : '显示答案'),
         ),
         const SizedBox(height: 8),

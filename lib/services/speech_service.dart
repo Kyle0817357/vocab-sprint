@@ -6,6 +6,7 @@ import '../data/models.dart';
 abstract class SpeechService {
   Future<void> speak(VocabWord word);
   Future<void> stop();
+  Future<void> applySettings({required double rate});
 }
 
 class TtsSpeechService implements SpeechService {
@@ -16,14 +17,25 @@ class TtsSpeechService implements SpeechService {
   final FlutterTts _tts;
   final AudioPlayer _player;
   bool _ready = false;
+  double _rate = 1.0;
 
   Future<void> _ensureReady() async {
     if (_ready) return;
     await _tts.setLanguage('en-US');
-    await _tts.setSpeechRate(0.45);
+    await _tts.setSpeechRate(_ttsRate);
     await _tts.setVolume(1);
     await _tts.setPitch(1);
     _ready = true;
+  }
+
+  double get _ttsRate => (0.45 * _rate).clamp(0.2, 0.8);
+
+  @override
+  Future<void> applySettings({required double rate}) async {
+    _rate = rate.clamp(0.6, 1.2);
+    if (_ready) {
+      await _tts.setSpeechRate(_ttsRate);
+    }
   }
 
   @override
@@ -63,4 +75,7 @@ class SilentSpeechService implements SpeechService {
 
   @override
   Future<void> stop() async {}
+
+  @override
+  Future<void> applySettings({required double rate}) async {}
 }

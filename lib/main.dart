@@ -10,10 +10,12 @@ Future<void> main() async {
   final store = SqliteVocabStore();
   final controller = AppController(store: store);
   await controller.initialize();
+  final speech = TtsSpeechService();
+  await speech.applySettings(rate: controller.speechSettings.rate);
   runApp(
     VocabSprintApp(
       controller: controller,
-      speech: TtsSpeechService(),
+      speech: speech,
     ),
   );
 }

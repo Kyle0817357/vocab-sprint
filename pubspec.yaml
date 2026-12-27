@@ -1,7 +1,7 @@
 name: vocab_sprint
 description: "Open-source vocabulary sprint and spaced-review tool for Windows and Android."
 publish_to: "none"
-version: 0.1.0+1
+version: 0.3.0+3
 
 environment:
   sdk: ^3.14.4
@@ -33,6 +33,12 @@ flutter:
   assets:
     - assets/wordbanks/sample_open_bank.json
     - assets/wordbanks/sample_open_bank.csv
+    - assets/wordbanks/elementary_core.json
+    - assets/wordbanks/elementary_core.csv
+    - assets/wordbanks/middle_school_core.json
+    - assets/wordbanks/middle_school_core.csv
+    - assets/wordbanks/high_school_cet4.json
+    - assets/wordbanks/high_school_cet4.csv
     - assets/fonts/NotoSansSC-Regular.ttf
     - assets/fonts/OFL.txt
   fonts:

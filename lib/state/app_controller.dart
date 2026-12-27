@@ -3,9 +3,13 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../core/backup_codec.dart';
+import '../core/bundled_banks.dart';
 import '../core/constants.dart';
+import '../core/csv_template.dart';
 import '../core/grouping.dart';
 import '../core/importer.dart';
+import '../core/learning_report.dart';
 import '../core/shuffle_drill.dart';
 import '../core/spaced_repetition.dart';
 import '../data/models.dart';
@@ -17,16 +21,22 @@ class AppController extends ChangeNotifier {
     WordBankImporter? importer,
     SpacedRepetitionScheduler? scheduler,
     ProgressiveShuffleSelector? shuffleSelector,
+    LearningReportBuilder? reportBuilder,
+    BackupCodec? backupCodec,
     DateTime Function()? clock,
   })  : importer = importer ?? const WordBankImporter(),
         scheduler = scheduler ?? const SpacedRepetitionScheduler(),
         shuffleSelector = shuffleSelector ?? const ProgressiveShuffleSelector(),
+        reportBuilder = reportBuilder ?? const LearningReportBuilder(),
+        backupCodec = backupCodec ?? const BackupCodec(),
         clock = clock ?? DateTime.now;
 
   final VocabStore store;
   final WordBankImporter importer;
   final SpacedRepetitionScheduler scheduler;
   final ProgressiveShuffleSelector shuffleSelector;
+  final LearningReportBuilder reportBuilder;
+  final BackupCodec backupCodec;
   final DateTime Function() clock;
 
   bool loading = true;
@@ -53,6 +63,9 @@ class AppController extends ChangeNotifier {
 
   DateTime? _sessionStartedAt;
   Set<String> reviewCheckinDays = {};
+  List<BankOverview> bankOverviews = [];
+  SpeechSettings speechSettings = const SpeechSettings();
+  List<HardWordEntry> hardWords = [];
 
   Future<void> initialize() async {
     loading = true;
@@ -72,10 +85,20 @@ class AppController extends ChangeNotifier {
 
   Future<void> _ensureSampleBank() async {
     final existing = await store.listBanks();
-    if (existing.isNotEmpty) return;
-    final json = await rootBundle.loadString('assets/wordbanks/sample_open_bank.json');
-    final imported = importer.parseJson(json, fallbackName: 'Open Sample Bank');
-    await importBank(imported, source: 'bundled', activate: true);
+    final sources = {for (final bank in existing) bank.source};
+    var activated = existing.isNotEmpty;
+    for (final asset in bundledBankAssets) {
+      if (sources.contains(asset.source)) continue;
+      // Keep a previously imported v0.1/v0.2 sample bank instead of duplicating it.
+      if (asset.source == 'bundled:elementary' &&
+          existing.any((bank) => bank.source == 'bundled' || bank.name.contains('示例 84'))) {
+        continue;
+      }
+      final json = await rootBundle.loadString(asset.assetPath);
+      final imported = importer.parseJson(json, fallbackName: asset.fallbackName);
+      await importBank(imported, source: asset.source, activate: !activated);
+      activated = true;
+    }
   }
 
   Future<void> reload() async {
@@ -89,9 +112,33 @@ class AppController extends ChangeNotifier {
     for (final word in words) {
       states.putIfAbsent(word.id, () => WordState(wordId: word.id));
     }
+    speechSettings = await store.speechSettings();
+    await _refreshBankOverviews();
     await _refreshStats();
     loading = false;
     notifyListeners();
+  }
+
+  Future<void> _refreshBankOverviews() async {
+    final overviews = <BankOverview>[];
+    for (final bank in banks) {
+      final bankWords = await store.wordsForBank(bank.id);
+      var mastered = 0;
+      for (final word in bankWords) {
+        final state = states[word.id];
+        if (state != null && (state.isMastered || state.isFamiliar)) {
+          mastered += 1;
+        }
+      }
+      overviews.add(
+        BankOverview(
+          bank: bank,
+          wordCount: bankWords.length,
+          masteredCount: mastered,
+        ),
+      );
+    }
+    bankOverviews = overviews;
   }
 
   Future<void> _refreshStats() async {
@@ -142,6 +189,8 @@ class AppController extends ChangeNotifier {
       dueReviewCount: due.length,
       mistakeCount: mistakes,
     );
+    hardWords = reportBuilder.topHardWords(words: words, states: states);
+    await _refreshBankOverviews();
   }
 
   WordState stateOf(String wordId) =>
@@ -170,17 +219,130 @@ class AppController extends ChangeNotifier {
     await reload();
   }
 
+  ImportedBank previewImport({
+    required String content,
+    required String filename,
+  }) {
+    return importer.parse(content: content, filename: filename);
+  }
+
   Future<ImportedBank> importFromContent({
     required String content,
     required String filename,
+    String? bankName,
   }) async {
     final imported = importer.parse(content: content, filename: filename);
     if (imported.words.isEmpty) {
       return imported;
     }
-    await importBank(imported, source: filename, activate: true);
+    final named = bankName == null || bankName.trim().isEmpty
+        ? imported
+        : ImportedBank(
+            name: bankName.trim(),
+            words: imported.words,
+            issues: imported.issues,
+            duplicateWords: imported.duplicateWords,
+            hadBom: imported.hadBom,
+            delimiter: imported.delimiter,
+            format: imported.format,
+          );
+    await importBank(named, source: filename, activate: true);
     await reload();
-    return imported;
+    return named;
+  }
+
+  Future<void> confirmImport(ImportedBank imported, {String? bankName}) async {
+    if (imported.words.isEmpty) return;
+    final named = ImportedBank(
+      name: (bankName ?? imported.name).trim().isEmpty
+          ? imported.name
+          : (bankName ?? imported.name).trim(),
+      words: imported.words,
+      issues: imported.issues,
+      duplicateWords: imported.duplicateWords,
+      hadBom: imported.hadBom,
+      delimiter: imported.delimiter,
+      format: imported.format,
+    );
+    await importBank(named, source: 'import', activate: true);
+    await reload();
+  }
+
+  Future<void> deleteCustomBank(String id) async {
+    final bank = await store.getBank(id);
+    if (bank == null || bank.isBundled) return;
+    await store.deleteBank(id);
+    await reload();
+  }
+
+  String csvTemplate() => const CsvTemplate().build();
+
+  Future<void> updateSpeechSettings(SpeechSettings settings) async {
+    speechSettings = SpeechSettings(
+      rate: settings.rate.clamp(0.6, 1.2),
+      autoPlayOnReveal: settings.autoPlayOnReveal,
+    );
+    await store.setSpeechSettings(speechSettings);
+    notifyListeners();
+  }
+
+  Future<String> exportBackupJson() async {
+    final snapshot = await store.exportBackup(clock());
+    return backupCodec.encode(snapshot);
+  }
+
+  Future<void> restoreBackupJson(String content) async {
+    final snapshot = backupCodec.decode(content);
+    await store.restoreBackup(snapshot);
+    await _ensureSampleBank();
+    await reload();
+  }
+
+  String parentSummaryText() {
+    return reportBuilder.parentSummary(
+      bankName: activeBank?.name ?? '未选择词库',
+      stats: stats,
+      hardWords: hardWords,
+      accuracy: reportBuilder.accuracy(words: words, states: states),
+    );
+  }
+
+  Future<void> reinforceHardWords() async {
+    final now = clock();
+    final updates = <WordState>[];
+    for (final entry in hardWords) {
+      final current = stateOf(entry.word.id);
+      if (current.isFamiliar) continue;
+      final next = current.copyWith(
+        mastery: current.mastery == WordMastery.unlearned
+            ? WordMastery.learning
+            : current.mastery,
+        nextReviewAt: now,
+        lastReviewedAt: now,
+      );
+      states[entry.word.id] = next;
+      updates.add(next);
+    }
+    await store.saveStates(updates);
+    await _refreshStats();
+    notifyListeners();
+  }
+
+  List<VocabWord> printScopeWords({
+    required String scope,
+    int unitIndex = 0,
+  }) {
+    switch (scope) {
+      case 'unit':
+        return unitWords(unitIndex);
+      case 'mistakes':
+        final mistakes = mistakeQueue();
+        if (mistakes.isNotEmpty) return mistakes;
+        return dueReviewWords();
+      case 'lesson':
+      default:
+        return words.take(84).toList();
+    }
   }
 
   Future<void> importBank(

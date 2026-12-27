@@ -47,30 +47,51 @@ Future<AppController> screenshotController() async {
   );
   await store.init();
 
-  final decoded = jsonDecode(
-    File('assets/wordbanks/sample_open_bank.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
-  final rawWords = (decoded['words'] as List<dynamic>).cast<Map<String, dynamic>>();
-  final words = [
-    for (var i = 0; i < rawWords.length; i++)
-      VocabWord(
-        id: 'sample-$i',
-        english: rawWords[i]['english']! as String,
-        chinese: rawWords[i]['chinese']! as String,
-        phonetic: rawWords[i]['phonetic'] as String?,
-        tag: rawWords[i]['tag'] as String?,
-        order: i,
-      ),
-  ];
+  Future<List<VocabWord>> loadBank(String path, String prefix) async {
+    final decoded = jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+    final rawWords = (decoded['words'] as List<dynamic>).cast<Map<String, dynamic>>();
+    return [
+      for (var i = 0; i < rawWords.length; i++)
+        VocabWord(
+          id: '$prefix-$i',
+          english: (rawWords[i]['english'] ?? rawWords[i]['word'])! as String,
+          chinese: (rawWords[i]['chinese'] ?? rawWords[i]['meaning'])! as String,
+          phonetic: rawWords[i]['phonetic'] as String?,
+          tag: rawWords[i]['tag'] as String?,
+          unit: rawWords[i]['unit'] as int?,
+          group: rawWords[i]['group'] as int?,
+          order: i,
+        ),
+    ];
+  }
 
+  final words = await loadBank('assets/wordbanks/elementary_core.json', 'sample');
   await store.upsertBank(
     WordBank(
       id: 'sample',
-      name: '核心基础词库（示例 84 词）',
-      source: 'bundled',
+      name: '小学核心基础（示例 84 词）',
+      source: 'bundled:elementary',
       createdAt: clock,
     ),
     words,
+  );
+  await store.upsertBank(
+    WordBank(
+      id: 'middle',
+      name: '初中高频核心（示例 84 词）',
+      source: 'bundled:middle',
+      createdAt: clock.add(const Duration(seconds: 1)),
+    ),
+    await loadBank('assets/wordbanks/middle_school_core.json', 'middle'),
+  );
+  await store.upsertBank(
+    WordBank(
+      id: 'high',
+      name: '高中与四级基础（示例 84 词）',
+      source: 'bundled:high',
+      createdAt: clock.add(const Duration(seconds: 2)),
+    ),
+    await loadBank('assets/wordbanks/high_school_cet4.json', 'high'),
   );
   await store.setActiveBankId('sample');
 
@@ -104,7 +125,7 @@ Future<AppController> screenshotController() async {
           mastery: WordMastery.unfamiliar,
           srsStage: 0,
           nextReviewAt: clock.subtract(const Duration(minutes: 1)),
-          errorCount: 1,
+          errorCount: i == 19 ? 5 : (i == 20 ? 4 : 2),
           learnedAt: clock.subtract(const Duration(days: 1)),
         ),
       );

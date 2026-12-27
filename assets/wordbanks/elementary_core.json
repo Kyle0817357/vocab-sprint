@@ -1,0 +1,848 @@
+{
+  "name": "小学核心基础（示例 84 词）",
+  "locale": "en-zh",
+  "license": "CC0-1.0",
+  "description": "Self-authored elementary core English words with original Chinese glosses.",
+  "words": [
+    {
+      "word": "apple",
+      "english": "apple",
+      "phonetic": "/ˈæpl/",
+      "meaning": "苹果",
+      "chinese": "苹果",
+      "unit": 1,
+      "group": 1,
+      "tag": "everyday"
+    },
+    {
+      "word": "river",
+      "english": "river",
+      "phonetic": "/ˈrɪvər/",
+      "meaning": "河流",
+      "chinese": "河流",
+      "unit": 1,
+      "group": 1,
+      "tag": "everyday"
+    },
+    {
+      "word": "window",
+      "english": "window",
+      "phonetic": "/ˈwɪndoʊ/",
+      "meaning": "窗户",
+      "chinese": "窗户",
+      "unit": 1,
+      "group": 1,
+      "tag": "everyday"
+    },
+    {
+      "word": "garden",
+      "english": "garden",
+      "phonetic": "/ˈɡɑrdn/",
+      "meaning": "花园",
+      "chinese": "花园",
+      "unit": 1,
+      "group": 1,
+      "tag": "everyday"
+    },
+    {
+      "word": "pencil",
+      "english": "pencil",
+      "phonetic": "/ˈpensl/",
+      "meaning": "铅笔",
+      "chinese": "铅笔",
+      "unit": 1,
+      "group": 1,
+      "tag": "everyday"
+    },
+    {
+      "word": "orange",
+      "english": "orange",
+      "phonetic": "/ˈɔrɪndʒ/",
+      "meaning": "橙子",
+      "chinese": "橙子",
+      "unit": 1,
+      "group": 1,
+      "tag": "everyday"
+    },
+    {
+      "word": "bottle",
+      "english": "bottle",
+      "phonetic": "/ˈbɑtl/",
+      "meaning": "瓶子",
+      "chinese": "瓶子",
+      "unit": 1,
+      "group": 1,
+      "tag": "everyday"
+    },
+    {
+      "word": "jacket",
+      "english": "jacket",
+      "phonetic": "/ˈdʒækɪt/",
+      "meaning": "夹克",
+      "chinese": "夹克",
+      "unit": 1,
+      "group": 2,
+      "tag": "everyday"
+    },
+    {
+      "word": "pillow",
+      "english": "pillow",
+      "phonetic": "/ˈpɪloʊ/",
+      "meaning": "枕头",
+      "chinese": "枕头",
+      "unit": 1,
+      "group": 2,
+      "tag": "everyday"
+    },
+    {
+      "word": "candle",
+      "english": "candle",
+      "phonetic": "/ˈkændl/",
+      "meaning": "蜡烛",
+      "chinese": "蜡烛",
+      "unit": 1,
+      "group": 2,
+      "tag": "everyday"
+    },
+    {
+      "word": "basket",
+      "english": "basket",
+      "phonetic": "/ˈbæskɪt/",
+      "meaning": "篮子",
+      "chinese": "篮子",
+      "unit": 1,
+      "group": 2,
+      "tag": "everyday"
+    },
+    {
+      "word": "mirror",
+      "english": "mirror",
+      "phonetic": "/ˈmɪrər/",
+      "meaning": "镜子",
+      "chinese": "镜子",
+      "unit": 1,
+      "group": 2,
+      "tag": "everyday"
+    },
+    {
+      "word": "pocket",
+      "english": "pocket",
+      "phonetic": "/ˈpɑkɪt/",
+      "meaning": "口袋",
+      "chinese": "口袋",
+      "unit": 1,
+      "group": 2,
+      "tag": "everyday"
+    },
+    {
+      "word": "button",
+      "english": "button",
+      "phonetic": "/ˈbʌtn/",
+      "meaning": "纽扣",
+      "chinese": "纽扣",
+      "unit": 1,
+      "group": 2,
+      "tag": "everyday"
+    },
+    {
+      "word": "forest",
+      "english": "forest",
+      "phonetic": "/ˈfɔrɪst/",
+      "meaning": "森林",
+      "chinese": "森林",
+      "unit": 1,
+      "group": 3,
+      "tag": "nature"
+    },
+    {
+      "word": "island",
+      "english": "island",
+      "phonetic": "/ˈaɪlənd/",
+      "meaning": "岛屿",
+      "chinese": "岛屿",
+      "unit": 1,
+      "group": 3,
+      "tag": "nature"
+    },
+    {
+      "word": "desert",
+      "english": "desert",
+      "phonetic": "/ˈdezərt/",
+      "meaning": "沙漠",
+      "chinese": "沙漠",
+      "unit": 1,
+      "group": 3,
+      "tag": "nature"
+    },
+    {
+      "word": "valley",
+      "english": "valley",
+      "phonetic": "/ˈvæli/",
+      "meaning": "山谷",
+      "chinese": "山谷",
+      "unit": 1,
+      "group": 3,
+      "tag": "nature"
+    },
+    {
+      "word": "meadow",
+      "english": "meadow",
+      "phonetic": "/ˈmedoʊ/",
+      "meaning": "草地",
+      "chinese": "草地",
+      "unit": 1,
+      "group": 3,
+      "tag": "nature"
+    },
+    {
+      "word": "harbor",
+      "english": "harbor",
+      "phonetic": "/ˈhɑrbər/",
+      "meaning": "港口",
+      "chinese": "港口",
+      "unit": 1,
+      "group": 3,
+      "tag": "nature"
+    },
+    {
+      "word": "canyon",
+      "english": "canyon",
+      "phonetic": "/ˈkænjən/",
+      "meaning": "峡谷",
+      "chinese": "峡谷",
+      "unit": 1,
+      "group": 3,
+      "tag": "nature"
+    },
+    {
+      "word": "doctor",
+      "english": "doctor",
+      "phonetic": "/ˈdɑktər/",
+      "meaning": "医生",
+      "chinese": "医生",
+      "unit": 1,
+      "group": 4,
+      "tag": "people"
+    },
+    {
+      "word": "farmer",
+      "english": "farmer",
+      "phonetic": "/ˈfɑrmər/",
+      "meaning": "农民",
+      "chinese": "农民",
+      "unit": 1,
+      "group": 4,
+      "tag": "people"
+    },
+    {
+      "word": "baker",
+      "english": "baker",
+      "phonetic": "/ˈbeɪkər/",
+      "meaning": "面包师",
+      "chinese": "面包师",
+      "unit": 1,
+      "group": 4,
+      "tag": "people"
+    },
+    {
+      "word": "tailor",
+      "english": "tailor",
+      "phonetic": "/ˈteɪlər/",
+      "meaning": "裁缝",
+      "chinese": "裁缝",
+      "unit": 1,
+      "group": 4,
+      "tag": "people"
+    },
+    {
+      "word": "painter",
+      "english": "painter",
+      "phonetic": "/ˈpeɪntər/",
+      "meaning": "画家",
+      "chinese": "画家",
+      "unit": 1,
+      "group": 4,
+      "tag": "people"
+    },
+    {
+      "word": "singer",
+      "english": "singer",
+      "phonetic": "/ˈsɪŋər/",
+      "meaning": "歌手",
+      "chinese": "歌手",
+      "unit": 1,
+      "group": 4,
+      "tag": "people"
+    },
+    {
+      "word": "driver",
+      "english": "driver",
+      "phonetic": "/ˈdraɪvər/",
+      "meaning": "司机",
+      "chinese": "司机",
+      "unit": 1,
+      "group": 4,
+      "tag": "people"
+    },
+    {
+      "word": "school",
+      "english": "school",
+      "phonetic": "/skul/",
+      "meaning": "学校",
+      "chinese": "学校",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "lesson",
+      "english": "lesson",
+      "phonetic": "/ˈlesn/",
+      "meaning": "课",
+      "chinese": "课",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "notebook",
+      "english": "notebook",
+      "phonetic": "/ˈnoʊtbʊk/",
+      "meaning": "笔记本",
+      "chinese": "笔记本",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "library",
+      "english": "library",
+      "phonetic": "/ˈlaɪbreri/",
+      "meaning": "图书馆",
+      "chinese": "图书馆",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "teacher",
+      "english": "teacher",
+      "phonetic": "/ˈtitʃər/",
+      "meaning": "老师",
+      "chinese": "老师",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "student",
+      "english": "student",
+      "phonetic": "/ˈstudnt/",
+      "meaning": "学生",
+      "chinese": "学生",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "homework",
+      "english": "homework",
+      "phonetic": "/ˈhoʊmwɜrk/",
+      "meaning": "家庭作业",
+      "chinese": "家庭作业",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "kitchen",
+      "english": "kitchen",
+      "phonetic": "/ˈkɪtʃɪn/",
+      "meaning": "厨房",
+      "chinese": "厨房",
+      "unit": 2,
+      "group": 6,
+      "tag": "home"
+    },
+    {
+      "word": "bedroom",
+      "english": "bedroom",
+      "phonetic": "/ˈbedrum/",
+      "meaning": "卧室",
+      "chinese": "卧室",
+      "unit": 2,
+      "group": 6,
+      "tag": "home"
+    },
+    {
+      "word": "blanket",
+      "english": "blanket",
+      "phonetic": "/ˈblæŋkɪt/",
+      "meaning": "毯子",
+      "chinese": "毯子",
+      "unit": 2,
+      "group": 6,
+      "tag": "home"
+    },
+    {
+      "word": "curtain",
+      "english": "curtain",
+      "phonetic": "/ˈkɜrtn/",
+      "meaning": "窗帘",
+      "chinese": "窗帘",
+      "unit": 2,
+      "group": 6,
+      "tag": "home"
+    },
+    {
+      "word": "carpet",
+      "english": "carpet",
+      "phonetic": "/ˈkɑrpɪt/",
+      "meaning": "地毯",
+      "chinese": "地毯",
+      "unit": 2,
+      "group": 6,
+      "tag": "home"
+    },
+    {
+      "word": "ladder",
+      "english": "ladder",
+      "phonetic": "/ˈlædər/",
+      "meaning": "梯子",
+      "chinese": "梯子",
+      "unit": 2,
+      "group": 6,
+      "tag": "home"
+    },
+    {
+      "word": "hammer",
+      "english": "hammer",
+      "phonetic": "/ˈhæmər/",
+      "meaning": "锤子",
+      "chinese": "锤子",
+      "unit": 2,
+      "group": 6,
+      "tag": "home"
+    },
+    {
+      "word": "market",
+      "english": "market",
+      "phonetic": "/ˈmɑrkɪt/",
+      "meaning": "市场",
+      "chinese": "市场",
+      "unit": 2,
+      "group": 7,
+      "tag": "town"
+    },
+    {
+      "word": "ticket",
+      "english": "ticket",
+      "phonetic": "/ˈtɪkɪt/",
+      "meaning": "票",
+      "chinese": "票",
+      "unit": 2,
+      "group": 7,
+      "tag": "town"
+    },
+    {
+      "word": "wallet",
+      "english": "wallet",
+      "phonetic": "/ˈwɑlɪt/",
+      "meaning": "钱包",
+      "chinese": "钱包",
+      "unit": 2,
+      "group": 7,
+      "tag": "town"
+    },
+    {
+      "word": "camera",
+      "english": "camera",
+      "phonetic": "/ˈkæmərə/",
+      "meaning": "相机",
+      "chinese": "相机",
+      "unit": 2,
+      "group": 7,
+      "tag": "town"
+    },
+    {
+      "word": "letter",
+      "english": "letter",
+      "phonetic": "/ˈletər/",
+      "meaning": "信件",
+      "chinese": "信件",
+      "unit": 2,
+      "group": 7,
+      "tag": "town"
+    },
+    {
+      "word": "stamp",
+      "english": "stamp",
+      "phonetic": "/stæmp/",
+      "meaning": "邮票",
+      "chinese": "邮票",
+      "unit": 2,
+      "group": 7,
+      "tag": "town"
+    },
+    {
+      "word": "bridge",
+      "english": "bridge",
+      "phonetic": "/brɪdʒ/",
+      "meaning": "桥",
+      "chinese": "桥",
+      "unit": 2,
+      "group": 7,
+      "tag": "travel"
+    },
+    {
+      "word": "tunnel",
+      "english": "tunnel",
+      "phonetic": "/ˈtʌnl/",
+      "meaning": "隧道",
+      "chinese": "隧道",
+      "unit": 2,
+      "group": 8,
+      "tag": "travel"
+    },
+    {
+      "word": "station",
+      "english": "station",
+      "phonetic": "/ˈsteɪʃn/",
+      "meaning": "车站",
+      "chinese": "车站",
+      "unit": 2,
+      "group": 8,
+      "tag": "travel"
+    },
+    {
+      "word": "bicycle",
+      "english": "bicycle",
+      "phonetic": "/ˈbaɪsɪkl/",
+      "meaning": "自行车",
+      "chinese": "自行车",
+      "unit": 2,
+      "group": 8,
+      "tag": "travel"
+    },
+    {
+      "word": "engine",
+      "english": "engine",
+      "phonetic": "/ˈendʒɪn/",
+      "meaning": "发动机",
+      "chinese": "发动机",
+      "unit": 2,
+      "group": 8,
+      "tag": "travel"
+    },
+    {
+      "word": "rocket",
+      "english": "rocket",
+      "phonetic": "/ˈrɑkɪt/",
+      "meaning": "火箭",
+      "chinese": "火箭",
+      "unit": 2,
+      "group": 8,
+      "tag": "science"
+    },
+    {
+      "word": "planet",
+      "english": "planet",
+      "phonetic": "/ˈplænɪt/",
+      "meaning": "行星",
+      "chinese": "行星",
+      "unit": 2,
+      "group": 8,
+      "tag": "science"
+    },
+    {
+      "word": "comet",
+      "english": "comet",
+      "phonetic": "/ˈkɑmɪt/",
+      "meaning": "彗星",
+      "chinese": "彗星",
+      "unit": 2,
+      "group": 8,
+      "tag": "science"
+    },
+    {
+      "word": "thunder",
+      "english": "thunder",
+      "phonetic": "/ˈθʌndər/",
+      "meaning": "雷",
+      "chinese": "雷",
+      "unit": 3,
+      "group": 9,
+      "tag": "nature"
+    },
+    {
+      "word": "lightning",
+      "english": "lightning",
+      "phonetic": "/ˈlaɪtnɪŋ/",
+      "meaning": "闪电",
+      "chinese": "闪电",
+      "unit": 3,
+      "group": 9,
+      "tag": "nature"
+    },
+    {
+      "word": "rainbow",
+      "english": "rainbow",
+      "phonetic": "/ˈreɪnboʊ/",
+      "meaning": "彩虹",
+      "chinese": "彩虹",
+      "unit": 3,
+      "group": 9,
+      "tag": "nature"
+    },
+    {
+      "word": "breeze",
+      "english": "breeze",
+      "phonetic": "/briz/",
+      "meaning": "微风",
+      "chinese": "微风",
+      "unit": 3,
+      "group": 9,
+      "tag": "nature"
+    },
+    {
+      "word": "shadow",
+      "english": "shadow",
+      "phonetic": "/ˈʃædoʊ/",
+      "meaning": "影子",
+      "chinese": "影子",
+      "unit": 3,
+      "group": 9,
+      "tag": "nature"
+    },
+    {
+      "word": "feather",
+      "english": "feather",
+      "phonetic": "/ˈfeðər/",
+      "meaning": "羽毛",
+      "chinese": "羽毛",
+      "unit": 3,
+      "group": 9,
+      "tag": "nature"
+    },
+    {
+      "word": "pebble",
+      "english": "pebble",
+      "phonetic": "/ˈpebl/",
+      "meaning": "卵石",
+      "chinese": "卵石",
+      "unit": 3,
+      "group": 9,
+      "tag": "nature"
+    },
+    {
+      "word": "blossom",
+      "english": "blossom",
+      "phonetic": "/ˈblɑsəm/",
+      "meaning": "花朵",
+      "chinese": "花朵",
+      "unit": 3,
+      "group": 10,
+      "tag": "nature"
+    },
+    {
+      "word": "harvest",
+      "english": "harvest",
+      "phonetic": "/ˈhɑrvɪst/",
+      "meaning": "收获",
+      "chinese": "收获",
+      "unit": 3,
+      "group": 10,
+      "tag": "nature"
+    },
+    {
+      "word": "courage",
+      "english": "courage",
+      "phonetic": "/ˈkɜrɪdʒ/",
+      "meaning": "勇气",
+      "chinese": "勇气",
+      "unit": 3,
+      "group": 10,
+      "tag": "abstract"
+    },
+    {
+      "word": "silence",
+      "english": "silence",
+      "phonetic": "/ˈsaɪləns/",
+      "meaning": "寂静",
+      "chinese": "寂静",
+      "unit": 3,
+      "group": 10,
+      "tag": "abstract"
+    },
+    {
+      "word": "journey",
+      "english": "journey",
+      "phonetic": "/ˈdʒɜrni/",
+      "meaning": "旅程",
+      "chinese": "旅程",
+      "unit": 3,
+      "group": 10,
+      "tag": "abstract"
+    },
+    {
+      "word": "village",
+      "english": "village",
+      "phonetic": "/ˈvɪlɪdʒ/",
+      "meaning": "村庄",
+      "chinese": "村庄",
+      "unit": 3,
+      "group": 10,
+      "tag": "places"
+    },
+    {
+      "word": "castle",
+      "english": "castle",
+      "phonetic": "/ˈkæsl/",
+      "meaning": "城堡",
+      "chinese": "城堡",
+      "unit": 3,
+      "group": 10,
+      "tag": "places"
+    },
+    {
+      "word": "palace",
+      "english": "palace",
+      "phonetic": "/ˈpælɪs/",
+      "meaning": "宫殿",
+      "chinese": "宫殿",
+      "unit": 3,
+      "group": 11,
+      "tag": "places"
+    },
+    {
+      "word": "temple",
+      "english": "temple",
+      "phonetic": "/ˈtempl/",
+      "meaning": "寺庙",
+      "chinese": "寺庙",
+      "unit": 3,
+      "group": 11,
+      "tag": "places"
+    },
+    {
+      "word": "measure",
+      "english": "measure",
+      "phonetic": "/ˈmeʒər/",
+      "meaning": "测量",
+      "chinese": "测量",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "collect",
+      "english": "collect",
+      "phonetic": "/kəˈlekt/",
+      "meaning": "收集",
+      "chinese": "收集",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "protect",
+      "english": "protect",
+      "phonetic": "/prəˈtekt/",
+      "meaning": "保护",
+      "chinese": "保护",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "repair",
+      "english": "repair",
+      "phonetic": "/rɪˈper/",
+      "meaning": "修理",
+      "chinese": "修理",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "invent",
+      "english": "invent",
+      "phonetic": "/ɪnˈvent/",
+      "meaning": "发明",
+      "chinese": "发明",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "explore",
+      "english": "explore",
+      "phonetic": "/ɪkˈsplɔr/",
+      "meaning": "探索",
+      "chinese": "探索",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "whisper",
+      "english": "whisper",
+      "phonetic": "/ˈwɪspər/",
+      "meaning": "低语",
+      "chinese": "低语",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "gather",
+      "english": "gather",
+      "phonetic": "/ˈɡæðər/",
+      "meaning": "聚集",
+      "chinese": "聚集",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "polish",
+      "english": "polish",
+      "phonetic": "/ˈpɑlɪʃ/",
+      "meaning": "擦亮",
+      "chinese": "擦亮",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "rescue",
+      "english": "rescue",
+      "phonetic": "/ˈreskju/",
+      "meaning": "救援",
+      "chinese": "救援",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "borrow",
+      "english": "borrow",
+      "phonetic": "/ˈbɑroʊ/",
+      "meaning": "借入",
+      "chinese": "借入",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "deliver",
+      "english": "deliver",
+      "phonetic": "/dɪˈlɪvər/",
+      "meaning": "递送",
+      "chinese": "递送",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    }
+  ]
+}

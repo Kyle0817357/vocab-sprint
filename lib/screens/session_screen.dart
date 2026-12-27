@@ -116,6 +116,7 @@ class _SessionScreenState extends State<SessionScreen> {
       key: ValueKey('${word.id}-$_index'),
       word: word,
       mode: widget.controller.studyMode,
+      autoPlayOnReveal: widget.controller.speechSettings.autoPlayOnReveal,
       onSpeak: () => widget.speech.speak(word),
     );
 

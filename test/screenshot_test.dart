@@ -7,7 +7,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vocab_sprint/app.dart';
 import 'package:vocab_sprint/core/shuffle_drill.dart';
 import 'package:vocab_sprint/screens/familiar_filter_screen.dart';
+import 'package:vocab_sprint/screens/print_screen.dart';
+import 'package:vocab_sprint/screens/report_settings_screen.dart';
 import 'package:vocab_sprint/screens/review_screen.dart';
+import 'package:vocab_sprint/screens/wordbank_manager_screen.dart';
 import 'package:vocab_sprint/screens/session_screen.dart';
 import 'package:vocab_sprint/screens/shuffle_screen.dart';
 import 'package:vocab_sprint/screens/word_check_screen.dart';
@@ -154,5 +157,39 @@ void main() {
     );
     await tester.pumpAndSettle();
     await _save(tester, 'review_phone');
+
+    final importController = await screenshotController();
+    await _setViewport(tester, const Size(1280, 800));
+    await tester.pumpWidget(
+      _framed(
+        _shotApp(WordbankManagerScreen(controller: importController)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _save(tester, 'import_desktop');
+
+    final printController = await screenshotController();
+    await tester.pumpWidget(
+      _framed(
+        _shotApp(PrintScreen(controller: printController)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _save(tester, 'print_desktop');
+
+    final reportController = await screenshotController();
+    await _setViewport(tester, const Size(412, 915));
+    await tester.pumpWidget(
+      _framed(
+        _shotApp(
+          ReportSettingsScreen(
+            controller: reportController,
+            speech: speech,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _save(tester, 'report_phone');
   });
 }
