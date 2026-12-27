@@ -44,6 +44,7 @@ class AppController extends ChangeNotifier {
     masteredCount: 0,
     unfamiliarCount: 0,
     unlearnedCount: 0,
+    learningCount: 0,
     studyDuration: Duration.zero,
     reviewStreak: 0,
     dueReviewCount: 0,
@@ -51,6 +52,7 @@ class AppController extends ChangeNotifier {
   );
 
   DateTime? _sessionStartedAt;
+  Set<String> reviewCheckinDays = {};
 
   Future<void> initialize() async {
     loading = true;
@@ -98,6 +100,7 @@ class AppController extends ChangeNotifier {
     var unfamiliar = 0;
     var unlearned = 0;
     var learned = 0;
+    var learning = 0;
     var mistakes = 0;
     final now = clock();
     for (final word in words) {
@@ -114,6 +117,7 @@ class AppController extends ChangeNotifier {
           learned += 1;
           mistakes += 1;
         case WordMastery.learning:
+          learning += 1;
           learned += 1;
           if (state.errorCount > 0) mistakes += 1;
         case WordMastery.unlearned:
@@ -124,6 +128,7 @@ class AppController extends ChangeNotifier {
       [for (final word in words) states[word.id] ?? WordState(wordId: word.id)],
       now,
     );
+    reviewCheckinDays = await store.reviewCheckinDays();
     stats = DashboardStats(
       totalWords: words.length,
       learnedWords: learned,
@@ -131,8 +136,9 @@ class AppController extends ChangeNotifier {
       masteredCount: mastered,
       unfamiliarCount: unfamiliar,
       unlearnedCount: unlearned,
+      learningCount: learning + mastered,
       studyDuration: await store.totalStudyDuration(),
-      reviewStreak: computeStreak(await store.reviewCheckinDays(), now),
+      reviewStreak: computeStreak(reviewCheckinDays, now),
       dueReviewCount: due.length,
       mistakeCount: mistakes,
     );

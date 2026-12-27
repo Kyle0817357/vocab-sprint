@@ -35,3 +35,7 @@ flutter:
     - assets/wordbanks/sample_open_bank.csv
     - assets/fonts/NotoSansSC-Regular.ttf
     - assets/fonts/OFL.txt
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Regular.ttf

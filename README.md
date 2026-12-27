@@ -7,6 +7,16 @@ Vocab Sprint helps learners and tutors run a structured memorization session: sc
 
 Vocab Sprint 帮助学习者和陪练老师完成结构化速记：先筛选熟词，再用三击卡片教学，接着做 7 词折返跑，并把乱序混推从 7 词扩展到 84 词。进度、错词和复习日期都保存在本机 SQLite 中。
 
+## Screenshots / 界面预览
+
+| Home dashboard · 首页看板 | Phone dashboard · 手机首页 |
+| --- | --- |
+| ![Home dashboard on desktop](docs/screenshots/home_desktop.png) | ![Home dashboard on phone](docs/screenshots/home_phone.png) |
+
+| 7-word shuttle · 折返跑教学 | Spaced review · 间隔复习 |
+| --- | --- |
+| ![Seven-word shuttle session](docs/screenshots/session_shuttle_desktop.png) | ![Spaced review stage](docs/screenshots/review_phone.png) |
+
 ## Pedagogy / 教学法
 
 The engine follows a public, classroom-friendly memory workflow:

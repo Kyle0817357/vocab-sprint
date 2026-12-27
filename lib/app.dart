@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/home_shell.dart';
 import 'services/speech_service.dart';
 import 'state/app_controller.dart';
+import 'theme/app_theme.dart';
 
 class VocabSprintApp extends StatelessWidget {
   const VocabSprintApp({
@@ -19,20 +20,8 @@ class VocabSprintApp extends StatelessWidget {
     return MaterialApp(
       title: 'Vocab Sprint',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0F6E56),
-          brightness: Brightness.light,
-        ),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0F6E56),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light(),
+      themeMode: ThemeMode.light,
       home: HomeShell(controller: controller, speech: speech),
     );
   }

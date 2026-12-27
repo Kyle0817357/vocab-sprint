@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/shuffle_drill.dart';
 import '../services/speech_service.dart';
 import '../state/app_controller.dart';
+import '../theme/app_theme.dart';
 import 'familiar_filter_screen.dart';
 import 'session_screen.dart';
 import 'shuffle_screen.dart';
@@ -22,33 +23,45 @@ class LearnScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final structure = controller.structure;
     return Scaffold(
-      appBar: AppBar(title: const Text('Learn  ·  学习')),
+      appBar: AppBar(title: const Text('学习路径')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text(
-            '${structure.groups.length} groups · ${structure.units.length} units · ${structure.lessons.length} lessons',
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.line),
+            ),
+            child: Text(
+              '${structure.groups.length} 组 · ${structure.units.length} 单元 · ${structure.lessons.length} 课\n每组 7 词，每单元 28 词，每课 168 词',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    height: 1.45,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
           ),
-          const SizedBox(height: 8),
-          const Text('7 words / group, 28 / unit, 168 / lesson'),
           const SizedBox(height: 16),
           for (final unit in structure.units) ...[
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Unit ${unit.index + 1}  ·  ${unit.words.length} words',
-                      style: Theme.of(context).textTheme.titleMedium,
+                      '第 ${unit.index + 1} 单元  ·  ${unit.words.length} 词',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        OutlinedButton(
+                        OutlinedButton.icon(
                           onPressed: () {
                             Navigator.of(context).push(
                               MaterialPageRoute<void>(
@@ -59,7 +72,8 @@ class LearnScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          child: const Text('Familiar filter 熟词筛选'),
+                          icon: const Icon(Icons.lightbulb_outline, size: 18),
+                          label: const Text('熟词筛选'),
                         ),
                         for (final group in unit.groups)
                           FilledButton.tonal(
@@ -74,9 +88,9 @@ class LearnScreen extends StatelessWidget {
                                 ),
                               );
                             },
-                            child: Text('Group ${group.index + 1}'),
+                            child: Text('第 ${group.index + 1} 组'),
                           ),
-                        OutlinedButton(
+                        OutlinedButton.icon(
                           onPressed: () {
                             Navigator.of(context).push(
                               MaterialPageRoute<void>(
@@ -87,7 +101,8 @@ class LearnScreen extends StatelessWidget {
                               ),
                             );
                           },
-                          child: const Text('Word check 单词检查'),
+                          icon: const Icon(Icons.fact_check_outlined, size: 18),
+                          label: const Text('单词检查'),
                         ),
                       ],
                     ),
@@ -95,22 +110,27 @@ class LearnScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
           ],
           const SizedBox(height: 8),
-          Text('Progressive shuffle  ·  乱序混推',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            '乱序混推',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               for (final scale in ShuffleScale.values)
-                FilledButton(
-                  onPressed: controller.words.length < scale.size &&
-                          controller.words.isEmpty
+                FilterChip(
+                  label: Text('${scale.size} 词'),
+                  selected: false,
+                  onSelected: controller.words.isEmpty
                       ? null
-                      : () {
+                      : (_) {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (_) => ShuffleScreen(
@@ -123,7 +143,6 @@ class LearnScreen extends StatelessWidget {
                             ),
                           );
                         },
-                  child: Text('${scale.size}'),
                 ),
             ],
           ),
