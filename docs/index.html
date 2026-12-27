@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vocab Sprint · 单词速记</title>
+  <meta name="description" content="Vocab Sprint 是面向 Windows 与 Android 的开源离线单词速记工具：7 词折返跑、8 阶段间隔复习、课堂默写纸打印。" />
+  <meta property="og:title" content="Vocab Sprint · 单词速记" />
+  <meta property="og:description" content="7 词折返跑 · 8 阶段间隔复习 · Windows & Android 离线双端" />
+  <meta property="og:image" content="assets/social-preview.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #065F46;
+      --teal: #0F766E;
+      --mint: #D1FAE5;
+      --mint-soft: #ECFDF5;
+      --canvas: #F8FAFC;
+      --ink: #173028;
+      --slate: #4B635C;
+      --line: #D7E6DF;
+      --amber: #D97706;
+      --sky: #0284C7;
+      --card: #FFFFFF;
+      --shadow: 0 18px 40px rgba(6, 95, 70, 0.10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 0% 0%, rgba(209, 250, 229, 0.9), transparent 60%),
+        radial-gradient(800px 380px at 100% 8%, rgba(186, 230, 253, 0.45), transparent 58%),
+        var(--canvas);
+      font-family: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--teal); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(248, 250, 252, 0.78);
+      border-bottom: 1px solid rgba(15, 118, 110, 0.10);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .brand img { width: 36px; height: 36px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+    .lang, .cta, .btn {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+    .lang {
+      background: var(--mint-soft);
+      color: var(--emerald);
+      border: 1px solid var(--mint);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+    }
+    .cta, .btn-primary {
+      background: linear-gradient(160deg, var(--teal), var(--emerald));
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-ghost {
+      background: white;
+      color: var(--emerald);
+      border: 1px solid var(--mint);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero { padding: 48px 0 28px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--mint-soft);
+      color: var(--emerald);
+      border: 1px solid var(--mint);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 16px 0 12px;
+      font-size: clamp(32px, 4.6vw, 50px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--emerald);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    h1 .sub {
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .lead { font-size: 18px; color: var(--slate); margin: 0 0 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-shot {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-shot img { width: 100%; }
+
+    section { padding: 56px 0; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 36px);
+      color: var(--emerald);
+      letter-spacing: -0.03em;
+    }
+    .section-lead { margin: 0 0 28px; color: var(--slate); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--slate);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: white;
+    }
+    .gallery {
+      display: none;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .gallery.active { display: grid; gap: 16px; }
+    .gallery.pair { grid-template-columns: 1.4fr 0.8fr; align-items: start; }
+    .shot {
+      background: var(--mint-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--mint);
+    }
+    .shot img { width: 100%; }
+    .caption { margin: 8px 2px 0; color: var(--slate); font-size: 14px; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .step, .card, .faq-item {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(6, 95, 70, 0.05);
+    }
+    .num {
+      width: 32px; height: 32px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--mint);
+      color: var(--emerald);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card h3, .step h3, .faq-item h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p, .step p, .faq-item p { margin: 0; color: var(--slate); }
+
+    .faq { display: grid; gap: 12px; }
+    footer {
+      padding: 28px 0 40px;
+      color: var(--slate);
+      border-top: 1px solid var(--line);
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .gallery.pair, .steps, .cards { grid-template-columns: 1fr; }
+      .nav-links a:not(.cta) { display: none; }
+      .hero { padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.svg" alt="" />
+        <span>Vocab Sprint</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#gallery" data-i18n="navGallery">界面</a>
+        <a href="#flow" data-i18n="navFlow">教学法</a>
+        <a href="#features" data-i18n="navFeatures">功能</a>
+        <a href="#faq" data-i18n="navFaq">问答</a>
+        <button class="lang" id="langToggle" type="button">EN</button>
+        <a class="cta" href="https://github.com/Kyle0817357/vocab-sprint/releases/latest" data-i18n="navDownload">下载 v0.3.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="eyebrow">MIT 开源 · 离线课堂引擎</div>
+          <h1>
+            <span data-i18n="heroTitle">Vocab Sprint</span>
+            <span class="sub" data-i18n="heroSub">单词速记</span>
+          </h1>
+          <p class="lead" data-i18n="heroLead">7 词折返跑 · 8 阶段间隔复习 · Windows &amp; Android 离线双端。进度留在本机，课堂节奏完整可打印。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://github.com/Kyle0817357/vocab-sprint/releases/latest/download/vocab-sprint-windows.zip" data-i18n="dlWin">下载 Windows .zip</a>
+            <a class="btn-ghost" href="https://github.com/Kyle0817357/vocab-sprint/releases/latest/download/vocab-sprint-android.apk" data-i18n="dlApk">下载 Android .apk</a>
+          </div>
+        </div>
+        <figure class="hero-shot">
+          <img src="screenshots/home_desktop.png" alt="Vocab Sprint Windows dashboard" />
+        </figure>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <h2 data-i18n="galleryTitle">真实课堂界面</h2>
+        <p class="section-lead" data-i18n="galleryLead">Windows 桌面与 Android 手机共用同一套速记流程。</p>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="home" data-i18n="tabHome">首页看板</button>
+          <button class="tab" data-tab="shuttle" data-i18n="tabShuttle">7 词折返跑</button>
+          <button class="tab" data-tab="review" data-i18n="tabReview">间隔复习</button>
+          <button class="tab" data-tab="import" data-i18n="tabImport">词库导入</button>
+          <button class="tab" data-tab="print" data-i18n="tabPrint">打印中心</button>
+          <button class="tab" data-tab="report" data-i18n="tabReport">学情报告</button>
+        </div>
+
+        <div class="gallery pair active" data-panel="home">
+          <div>
+            <div class="shot"><img src="screenshots/home_desktop.png" alt="Home dashboard on Windows" /></div>
+            <p class="caption" data-i18n="capHomeDesk">Windows 首页：今日课程、掌握进度与打卡。</p>
+          </div>
+          <div>
+            <div class="shot"><img src="screenshots/home_phone.png" alt="Home dashboard on Android" /></div>
+            <p class="caption" data-i18n="capHomePhone">Android 首页：同一进度，随身继续。</p>
+          </div>
+        </div>
+        <div class="gallery" data-panel="shuttle">
+          <div class="shot"><img src="screenshots/session_shuttle_desktop.png" alt="Seven-word shuttle session" /></div>
+          <p class="caption" data-i18n="capShuttle">7 词折返跑：三击卡片完成发音、释义与主动回忆。</p>
+        </div>
+        <div class="gallery" data-panel="review">
+          <div class="shot" style="max-width:360px"><img src="screenshots/review_phone.png" alt="Spaced review" /></div>
+          <p class="caption" data-i18n="capReview">间隔复习：5m 到 15d 共 8 个离线阶段。</p>
+        </div>
+        <div class="gallery" data-panel="import">
+          <div class="shot"><img src="screenshots/import_desktop.png" alt="Wordbank import" /></div>
+          <p class="caption" data-i18n="capImport">3 套分级词库，支持 Excel 友好的 CSV / TSV / JSON 导入预览。</p>
+        </div>
+        <div class="gallery" data-panel="print">
+          <div class="shot"><img src="screenshots/print_desktop.png" alt="Print center" /></div>
+          <p class="caption" data-i18n="capPrint">打印中心：84 词默写纸、答案页与 7 词抗遗忘条。</p>
+        </div>
+        <div class="gallery" data-panel="report">
+          <div class="shot" style="max-width:360px"><img src="screenshots/report_phone.png" alt="Learning report" /></div>
+          <p class="caption" data-i18n="capReport">学情报告：掌握率、高频错词与可复制的家长反馈。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="wrap">
+        <h2 data-i18n="flowTitle">四步课堂闭环</h2>
+        <p class="section-lead" data-i18n="flowLead">从筛词到反馈，一节课可以完整走完。</p>
+        <div class="steps">
+          <article class="step"><div class="num">1</div><h3 data-i18n="step1Title">熟词筛选</h3><p data-i18n="step1Body">先拿掉已经会的词，把时间留给真正的新词。</p></article>
+          <article class="step"><div class="num">2</div><h3 data-i18n="step2Title">7 词折返跑</h3><p data-i18n="step2Body">三击卡片引入新词，并不断折返前面的词。</p></article>
+          <article class="step"><div class="num">3</div><h3 data-i18n="step3Title">乱序与检查</h3><p data-i18n="step3Body">从 7 词扩到 84 词抽查，未掌握词进入错词队列。</p></article>
+          <article class="step"><div class="num">4</div><h3 data-i18n="step4Title">复习与打印</h3><p data-i18n="step4Body">8 阶段间隔复习，课后打印默写纸并复制学情反馈。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2 data-i18n="featTitle">为课堂和自学准备的能力</h2>
+        <p class="section-lead" data-i18n="featLead">离线、双端、可导入、可打印、可备份。</p>
+        <div class="cards">
+          <article class="card"><h3 data-i18n="f1Title">离线优先</h3><p data-i18n="f1Body">进度、错词和复习日期保存在本机 SQLite，上课现场不依赖网络。</p></article>
+          <article class="card"><h3 data-i18n="f2Title">Windows + Android</h3><p data-i18n="f2Body">教室电脑用桌面端，回家用手机继续同一套复习节奏。</p></article>
+          <article class="card"><h3 data-i18n="f3Title">分级词库</h3><p data-i18n="f3Body">内置小学、初中、高中与四级基础示例 84 词库，也可导入自有词表。</p></article>
+          <article class="card"><h3 data-i18n="f4Title">Excel 导入</h3><p data-i18n="f4Body">UTF-8 BOM CSV 模板，Windows Excel 打开中文不乱码，导入前可预览。</p></article>
+          <article class="card"><h3 data-i18n="f5Title">纸笔打印</h3><p data-i18n="f5Body">A4 默写纸、答案页和 7 词抗遗忘条，方便课堂默写与家校反馈。</p></article>
+          <article class="card"><h3 data-i18n="f6Title">本地备份</h3><p data-i18n="f6Body">一键导出 / 恢复 JSON 备份，换机或重装也不丢学习记录。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2 data-i18n="faqTitle">常见问题</h2>
+        <p class="section-lead" data-i18n="faqLead">安装、词库和数据都尽量保持简单。</p>
+        <div class="faq">
+          <article class="faq-item"><h3 data-i18n="q1">需要联网或注册账号吗？</h3><p data-i18n="a1">学习过程可完全离线。下载安装包时需要访问 GitHub Releases。</p></article>
+          <article class="faq-item"><h3 data-i18n="q2">Windows 如何开始？</h3><p data-i18n="a2">下载 vocab-sprint-windows.zip，解压后运行 vocab_sprint.exe。</p></article>
+          <article class="faq-item"><h3 data-i18n="q3">Android 如何安装？</h3><p data-i18n="a3">下载 vocab-sprint-android.apk，允许安装未知来源应用后打开安装。</p></article>
+          <article class="faq-item"><h3 data-i18n="q4">可以导入自己的词库吗？</h3><p data-i18n="a4">可以。使用 CSV、TSV 或 JSON，至少包含英文和中文两列。请使用自有或开放许可词表。</p></article>
+          <article class="faq-item"><h3 data-i18n="q5">这是开源项目吗？</h3><p data-i18n="a5">是。代码以 MIT 许可发布，欢迎在 GitHub 提交 Issue 与 Pull Request。</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div data-i18n="footerCopy">Vocab Sprint · MIT 开源 · 数据留在本机</div>
+      <div>
+        <a href="https://github.com/Kyle0817357/vocab-sprint">GitHub</a>
+        ·
+        <a href="https://github.com/Kyle0817357/vocab-sprint/issues" data-i18n="footerIssues">问题反馈</a>
+        ·
+        <a href="https://github.com/Kyle0817357/vocab-sprint/releases/latest" data-i18n="footerRelease">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const dict = {
+      zh: {
+        navGallery: "界面", navFlow: "教学法", navFeatures: "功能", navFaq: "问答", navDownload: "下载 v0.3.0",
+        eyebrow: "MIT 开源 · 离线课堂引擎",
+        heroTitle: "Vocab Sprint",
+        heroSub: "单词速记",
+        heroLead: "7 词折返跑 · 8 阶段间隔复习 · Windows & Android 离线双端。进度留在本机，课堂节奏完整可打印。",
+        dlWin: "下载 Windows .zip", dlApk: "下载 Android .apk",
+        galleryTitle: "真实课堂界面", galleryLead: "Windows 桌面与 Android 手机共用同一套速记流程。",
+        tabHome: "首页看板", tabShuttle: "7 词折返跑", tabReview: "间隔复习", tabImport: "词库导入", tabPrint: "打印中心", tabReport: "学情报告",
+        capHomeDesk: "Windows 首页：今日课程、掌握进度与打卡。",
+        capHomePhone: "Android 首页：同一进度，随身继续。",
+        capShuttle: "7 词折返跑：三击卡片完成发音、释义与主动回忆。",
+        capReview: "间隔复习：5m 到 15d 共 8 个离线阶段。",
+        capImport: "3 套分级词库，支持 Excel 友好的 CSV / TSV / JSON 导入预览。",
+        capPrint: "打印中心：84 词默写纸、答案页与 7 词抗遗忘条。",
+        capReport: "学情报告：掌握率、高频错词与可复制的家长反馈。",
+        flowTitle: "四步课堂闭环", flowLead: "从筛词到反馈，一节课可以完整走完。",
+        step1Title: "熟词筛选", step1Body: "先拿掉已经会的词，把时间留给真正的新词。",
+        step2Title: "7 词折返跑", step2Body: "三击卡片引入新词，并不断折返前面的词。",
+        step3Title: "乱序与检查", step3Body: "从 7 词扩到 84 词抽查，未掌握词进入错词队列。",
+        step4Title: "复习与打印", step4Body: "8 阶段间隔复习，课后打印默写纸并复制学情反馈。",
+        featTitle: "为课堂和自学准备的能力", featLead: "离线、双端、可导入、可打印、可备份。",
+        f1Title: "离线优先", f1Body: "进度、错词和复习日期保存在本机 SQLite，上课现场不依赖网络。",
+        f2Title: "Windows + Android", f2Body: "教室电脑用桌面端，回家用手机继续同一套复习节奏。",
+        f3Title: "分级词库", f3Body: "内置小学、初中、高中与四级基础示例 84 词库，也可导入自有词表。",
+        f4Title: "Excel 导入", f4Body: "UTF-8 BOM CSV 模板，Windows Excel 打开中文不乱码，导入前可预览。",
+        f5Title: "纸笔打印", f5Body: "A4 默写纸、答案页和 7 词抗遗忘条，方便课堂默写与家校反馈。",
+        f6Title: "本地备份", f6Body: "一键导出 / 恢复 JSON 备份，换机或重装也不丢学习记录。",
+        faqTitle: "常见问题", faqLead: "安装、词库和数据都尽量保持简单。",
+        q1: "需要联网或注册账号吗？", a1: "学习过程可完全离线。下载安装包时需要访问 GitHub Releases。",
+        q2: "Windows 如何开始？", a2: "下载 vocab-sprint-windows.zip，解压后运行 vocab_sprint.exe。",
+        q3: "Android 如何安装？", a3: "下载 vocab-sprint-android.apk，允许安装未知来源应用后打开安装。",
+        q4: "可以导入自己的词库吗？", a4: "可以。使用 CSV、TSV 或 JSON，至少包含英文和中文两列。请使用自有或开放许可词表。",
+        q5: "这是开源项目吗？", a5: "是。代码以 MIT 许可发布，欢迎在 GitHub 提交 Issue 与 Pull Request。",
+        footerCopy: "Vocab Sprint · MIT 开源 · 数据留在本机", footerIssues: "问题反馈", footerRelease: "Releases"
+      },
+      en: {
+        navGallery: "Screens", navFlow: "Method", navFeatures: "Features", navFaq: "FAQ", navDownload: "Download v0.3.0",
+        eyebrow: "MIT open source · Offline classroom engine",
+        heroTitle: "Vocab Sprint",
+        heroSub: "Vocabulary sprint for class",
+        heroLead: "7-word shuttle, 8-stage spaced review, and offline Windows + Android apps. Progress stays on device, and classroom sheets can be printed.",
+        dlWin: "Download Windows .zip", dlApk: "Download Android .apk",
+        galleryTitle: "Real classroom screens", galleryLead: "Windows desktop and Android phone share the same sprint flow.",
+        tabHome: "Dashboard", tabShuttle: "7-word shuttle", tabReview: "Spaced review", tabImport: "Word banks", tabPrint: "Print center", tabReport: "Learning report",
+        capHomeDesk: "Windows dashboard: today's lesson, mastery, and check-ins.",
+        capHomePhone: "Android dashboard: the same progress, ready to continue.",
+        capShuttle: "7-word shuttle with 3-tap cards for audio, meaning, and recall.",
+        capReview: "Spaced review across 8 offline stages from 5 minutes to 15 days.",
+        capImport: "Three graded sample banks plus Excel-friendly CSV / TSV / JSON preview.",
+        capPrint: "Print center for 84-word dictation sheets, answer keys, and 7-word strips.",
+        capReport: "Learning report with mastery, hard words, and a copyable parent summary.",
+        flowTitle: "A four-step classroom loop", flowLead: "From screening to feedback, one lesson can finish the full cycle.",
+        step1Title: "Familiar-word filter", step1Body: "Remove words the learner already knows and spend time on new ones.",
+        step2Title: "7-word shuttle", step2Body: "Introduce each word with a 3-tap card, then cycle back through earlier words.",
+        step3Title: "Shuffle and check", step3Body: "Expand randomized review from 7 to 84 words and queue anything still shaky.",
+        step4Title: "Review and print", step4Body: "Run 8-stage spaced review, print a dictation sheet, and copy the learning summary.",
+        featTitle: "Built for class and self-study", featLead: "Offline, dual-platform, importable, printable, and backup-ready.",
+        f1Title: "Offline first", f1Body: "Progress, mistakes, and review dates stay in on-device SQLite.",
+        f2Title: "Windows + Android", f2Body: "Use the desktop app in class and continue the same review rhythm on a phone.",
+        f3Title: "Graded banks", f3Body: "Includes elementary, middle-school, and CET-4 foundation 84-word samples, plus custom lists.",
+        f4Title: "Excel import", f4Body: "UTF-8 BOM CSV templates keep Chinese glosses readable in Windows Excel, with preview before import.",
+        f5Title: "Paper printouts", f5Body: "A4 dictation sheets, answer keys, and 7-word anti-forgetting strips for class and home.",
+        f6Title: "Local backup", f6Body: "Export or restore a JSON backup so records survive a reinstall or device change.",
+        faqTitle: "FAQ", faqLead: "Install, word banks, and study data stay simple.",
+        q1: "Do I need an account or a network?", a1: "Study works fully offline. A network is only needed to download the GitHub Release packages.",
+        q2: "How do I start on Windows?", a2: "Download vocab-sprint-windows.zip, unzip it, and run vocab_sprint.exe.",
+        q3: "How do I install on Android?", a3: "Download vocab-sprint-android.apk, allow installs from the browser or files app, then open the installer.",
+        q4: "Can I import my own word list?", a4: "Yes. Use CSV, TSV, or JSON with at least English and Chinese columns. Please use original or openly licensed lists.",
+        q5: "Is this open source?", a5: "Yes. The code is MIT licensed. Issues and pull requests are welcome on GitHub.",
+        footerCopy: "Vocab Sprint · MIT licensed · Data stays on device", footerIssues: "Issues", footerRelease: "Releases"
+      }
+    };
+
+    const toggle = document.getElementById("langToggle");
+    let lang = localStorage.getItem("vs-lang") || "zh";
+
+    function applyLang(next) {
+      lang = next;
+      localStorage.setItem("vs-lang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      toggle.textContent = lang === "zh" ? "EN" : "中文";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang][key]) el.textContent = dict[lang][key];
+      });
+    }
+
+    toggle.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+
+    document.getElementById("tabs").addEventListener("click", (event) => {
+      const button = event.target.closest(".tab");
+      if (!button) return;
+      document.querySelectorAll(".tab").forEach((tab) => tab.classList.toggle("active", tab === button));
+      document.querySelectorAll(".gallery").forEach((panel) => {
+        panel.classList.toggle("active", panel.getAttribute("data-panel") === button.dataset.tab);
+      });
+    });
+  </script>
+</body>
+</html>
