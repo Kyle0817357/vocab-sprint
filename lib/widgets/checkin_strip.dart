@@ -25,7 +25,7 @@ class CheckinStrip extends StatelessWidget {
 
     return Container(
       key: const Key('checkin-strip'),
-      padding: const EdgeInsets.fromLTRB(12, 14, 12, 16),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
@@ -53,7 +53,7 @@ class CheckinStrip extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             children: [
               for (final day in days)

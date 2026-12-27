@@ -20,8 +20,9 @@ class MasteryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < 600;
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+      padding: EdgeInsets.fromLTRB(12, compact ? 10 : 14, 12, compact ? 8 : 12),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(18),
@@ -29,8 +30,8 @@ class MasteryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 22),
-          const SizedBox(height: 10),
+          Icon(icon, color: color, size: compact ? 18 : 22),
+          SizedBox(height: compact ? 6 : 10),
           Text(
             '$value',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(

@@ -49,13 +49,21 @@ Widget _framed(Widget child) {
   );
 }
 
+MaterialApp _shotApp(Widget home) {
+  return MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: AppTheme.light(),
+    home: home,
+  );
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('render polished classroom screenshots', (tester) async {
     final speech = SilentSpeechService();
 
-    final homeController = await seededController(wordCount: 28);
+    final homeController = await screenshotController();
     await _setViewport(tester, const Size(1280, 800));
     await tester.pumpWidget(
       _framed(VocabSprintApp(controller: homeController, speech: speech)),
@@ -70,29 +78,27 @@ void main() {
     await tester.pumpAndSettle();
     await _save(tester, 'home_phone');
 
-    final filterController = await seededController(wordCount: 28);
+    final filterController = await screenshotController();
     await tester.pumpWidget(
       _framed(
-        MaterialApp(
-          theme: AppTheme.light(),
-          home: FamiliarFilterScreen(controller: filterController, unitIndex: 0),
+        _shotApp(
+          FamiliarFilterScreen(controller: filterController, unitIndex: 0),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('familiar-row-word2')));
+    await tester.tap(find.byKey(const Key('familiar-row-window')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('familiar-word0')));
+    await tester.tap(find.byKey(const Key('familiar-apple')));
     await tester.pumpAndSettle();
     await _save(tester, 'familiar_filter_phone');
 
-    final sessionController = await seededController(wordCount: 28);
+    final sessionController = await screenshotController();
     await _setViewport(tester, const Size(1280, 800));
     await tester.pumpWidget(
       _framed(
-        MaterialApp(
-          theme: AppTheme.light(),
-          home: SessionScreen(
+        _shotApp(
+          SessionScreen(
             controller: sessionController,
             speech: speech,
             groupIndex: 0,
@@ -103,13 +109,12 @@ void main() {
     await tester.pumpAndSettle();
     await _save(tester, 'session_shuttle_desktop');
 
-    final shuffleController = await seededController(wordCount: 28);
+    final shuffleController = await screenshotController();
     await _setViewport(tester, const Size(412, 915));
     await tester.pumpWidget(
       _framed(
-        MaterialApp(
-          theme: AppTheme.light(),
-          home: ShuffleScreen(
+        _shotApp(
+          ShuffleScreen(
             controller: shuffleController,
             speech: speech,
             scale: ShuffleScale.seven,
@@ -122,30 +127,24 @@ void main() {
     await tester.pumpAndSettle();
     await _save(tester, 'shuffle_phone');
 
-    final checkController = await seededController(wordCount: 28);
+    final checkController = await screenshotController();
     await tester.pumpWidget(
       _framed(
-        MaterialApp(
-          theme: AppTheme.light(),
-          home: WordCheckScreen(controller: checkController, unitIndex: 0),
+        _shotApp(
+          WordCheckScreen(controller: checkController, unitIndex: 0),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('check-word1')));
+    await tester.tap(find.byKey(const Key('check-river')));
     await tester.pumpAndSettle();
     await _save(tester, 'word_check_phone');
 
-    final reviewController = await seededController(wordCount: 28);
-    await reviewController.submitUnitCheck(
-      unitIndex: 0,
-      unmasteredIds: {'w3'},
-    );
+    final reviewController = await screenshotController();
     await tester.pumpWidget(
       _framed(
-        MaterialApp(
-          theme: AppTheme.light(),
-          home: ReviewScreen(
+        _shotApp(
+          ReviewScreen(
             controller: reviewController,
             speech: speech,
             standalone: true,

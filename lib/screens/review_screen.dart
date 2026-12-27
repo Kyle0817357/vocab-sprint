@@ -207,7 +207,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          '记住 → 下一轮 ${_nextIntervalLabel(state, correct: true)}    未记住 → ${_nextIntervalLabel(state, correct: false)}',
+          '记住：下一轮 ${_nextIntervalLabel(state, correct: true)}  ·  未记住：${_nextIntervalLabel(state, correct: false)}',
           key: const Key('review-next-interval'),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(

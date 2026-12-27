@@ -239,6 +239,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('review-speak')), findsOneWidget);
       expect(find.byKey(const Key('review-next-interval')), findsOneWidget);
+      expect(find.textContaining('记住：下一轮'), findsOneWidget);
+      expect(find.textContaining('→'), findsNothing);
       expect(find.textContaining('5m'), findsWidgets);
       expectNoOverflow(tester);
       await tester.tap(find.byKey(const Key('review-speak')));

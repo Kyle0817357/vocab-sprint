@@ -26,5 +26,18 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     await _loadFont('MaterialIcons', materialIcons);
   }
 
+  const fallbackFonts = {
+    'Noto Sans': '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf',
+    'DejaVu Sans': '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+    'Roboto': null,
+  };
+  for (final entry in fallbackFonts.entries) {
+    final path = entry.value ??
+        '$flutterRoot/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf';
+    if (File(path).existsSync()) {
+      await _loadFont(entry.key, path);
+    }
+  }
+
   await testMain();
 }

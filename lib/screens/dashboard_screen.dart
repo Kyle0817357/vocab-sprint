@@ -30,7 +30,8 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stats = controller.stats;
-    final wide = !AppBreakpoints.isCompact(context);
+    final compact = AppBreakpoints.isCompact(context);
+    final wide = !compact;
 
     return Scaffold(
       appBar: AppBar(
@@ -50,10 +51,10 @@ class DashboardScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+        padding: EdgeInsets.fromLTRB(16, compact ? 4 : 8, 16, compact ? 16 : 40),
         children: [
           _HeroHeader(controller: controller),
-          const SizedBox(height: 16),
+          SizedBox(height: compact ? 10 : 16),
           if (wide)
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,12 +74,12 @@ class DashboardScreen extends StatelessWidget {
             )
           else ...[
             _ProgressPanel(stats: stats),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             _MasteryGrid(stats: stats),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             _MetaRow(stats: stats),
           ],
-          const SizedBox(height: 16),
+          SizedBox(height: compact ? 10 : 16),
           CheckinStrip(
             today: controller.clock(),
             checkinDays: controller.reviewCheckinDays,
@@ -209,8 +210,9 @@ class _HeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = AppBreakpoints.isCompact(context);
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(compact ? 14 : 18),
       decoration: BoxDecoration(
         color: AppColors.tealDeep,
         borderRadius: BorderRadius.circular(24),
@@ -300,8 +302,9 @@ class _ProgressPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = AppBreakpoints.isCompact(context);
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(compact ? 12 : 18),
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(24),
@@ -312,7 +315,7 @@ class _ProgressPanel extends StatelessWidget {
           ProgressRing(
             learned: stats.learnedWords,
             total: stats.totalWords,
-            size: AppBreakpoints.isCompact(context) ? 132 : 148,
+            size: compact ? 108 : 148,
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -361,9 +364,9 @@ class _MasteryGrid extends StatelessWidget {
       crossAxisCount: 2,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: AppBreakpoints.isCompact(context) ? 1.45 : 1.55,
+      mainAxisSpacing: AppBreakpoints.isCompact(context) ? 8 : 10,
+      crossAxisSpacing: AppBreakpoints.isCompact(context) ? 8 : 10,
+      childAspectRatio: AppBreakpoints.isCompact(context) ? 1.85 : 1.55,
       children: [
         MasteryCard(
           label: '熟词',

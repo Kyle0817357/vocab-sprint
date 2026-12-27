@@ -31,6 +31,7 @@ class AppBreakpoints {
 
 class AppTheme {
   static const fontFamily = 'NotoSansSC';
+  static const fontFamilyFallback = ['Noto Sans', 'DejaVu Sans', 'Roboto'];
 
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
@@ -47,6 +48,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       scaffoldBackgroundColor: AppColors.cream,
       visualDensity: VisualDensity.standard,
     );
@@ -54,6 +56,7 @@ class AppTheme {
     return base.copyWith(
       textTheme: base.textTheme.apply(
         fontFamily: fontFamily,
+        fontFamilyFallback: fontFamilyFallback,
         bodyColor: AppColors.ink,
         displayColor: AppColors.ink,
       ),
@@ -160,7 +163,11 @@ String formatStudyDuration(Duration duration) {
     return '$hours小时$minutes分';
   }
   if (duration.inMinutes > 0) {
-    return '${duration.inMinutes}分${duration.inSeconds.remainder(60)}秒';
+    final seconds = duration.inSeconds.remainder(60);
+    if (seconds == 0) {
+      return '${duration.inMinutes}分';
+    }
+    return '${duration.inMinutes}分$seconds秒';
   }
   return '${duration.inSeconds}秒';
 }
