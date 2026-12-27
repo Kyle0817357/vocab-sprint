@@ -12,30 +12,57 @@ class WordBankImporter {
     required String filename,
     String? fallbackName,
   }) {
+    final stripped = stripBom(content);
     final lower = filename.toLowerCase();
     if (lower.endsWith('.json')) {
-      return parseJson(content, fallbackName: fallbackName ?? _stem(filename));
+      return parseJson(stripped, fallbackName: fallbackName ?? _stem(filename));
+    }
+    if (lower.endsWith('.tsv')) {
+      return parseDelimited(
+        stripped,
+        fallbackName: fallbackName ?? _stem(filename),
+        delimiter: '\t',
+        format: 'tsv',
+        hadBom: stripped != content,
+      );
     }
     if (lower.endsWith('.csv') || lower.endsWith('.txt')) {
-      return parseCsv(content, fallbackName: fallbackName ?? _stem(filename));
+      return parseDelimited(
+        stripped,
+        fallbackName: fallbackName ?? _stem(filename),
+        delimiter: detectDelimiter(stripped),
+        format: detectDelimiter(stripped) == '\t' ? 'tsv' : 'csv',
+        hadBom: stripped != content,
+      );
     }
-    final trimmed = content.trimLeft();
+    final trimmed = stripped.trimLeft();
     if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-      return parseJson(content, fallbackName: fallbackName ?? _stem(filename));
+      return parseJson(stripped, fallbackName: fallbackName ?? _stem(filename));
     }
-    return parseCsv(content, fallbackName: fallbackName ?? _stem(filename));
+    final delimiter = detectDelimiter(stripped);
+    return parseDelimited(
+      stripped,
+      fallbackName: fallbackName ?? _stem(filename),
+      delimiter: delimiter,
+      format: delimiter == '\t' ? 'tsv' : 'csv',
+      hadBom: stripped != content,
+    );
   }
 
   ImportedBank parseJson(String content, {String fallbackName = 'Imported bank'}) {
+    final hadBom = content.startsWith('\uFEFF');
+    final source = stripBom(content);
     final issues = <ImportIssue>[];
     late final Object? decoded;
     try {
-      decoded = jsonDecode(content);
+      decoded = jsonDecode(source);
     } on FormatException catch (error) {
       return ImportedBank(
         name: fallbackName,
         words: const [],
         issues: [ImportIssue('Invalid JSON: ${error.message}')],
+        hadBom: hadBom,
+        format: 'json',
       );
     }
 
@@ -51,6 +78,8 @@ class WordBankImporter {
           name: name,
           words: const [],
           issues: const [ImportIssue('JSON object must contain a "words" array')],
+          hadBom: hadBom,
+          format: 'json',
         );
       }
       rawWords = words;
@@ -61,10 +90,14 @@ class WordBankImporter {
         name: fallbackName,
         words: const [],
         issues: const [ImportIssue('JSON must be an object or an array of words')],
+        hadBom: hadBom,
+        format: 'json',
       );
     }
 
     final words = <VocabWord>[];
+    final seen = <String>{};
+    final duplicates = <String>[];
     for (var i = 0; i < rawWords.length; i++) {
       final row = rawWords[i];
       if (row is! Map) {
@@ -78,29 +111,79 @@ class WordBankImporter {
         phonetic: _string(map, const ['phonetic', 'ipa']),
         audio: _string(map, const ['audio']),
         tag: _string(map, const ['tag']),
+        unit: _int(map, const ['unit']),
+        group: _int(map, const ['group']),
         order: words.length,
         row: i + 1,
         issues: issues,
       );
-      if (parsed != null) {
-        words.add(parsed);
+      if (parsed == null) continue;
+      final key = parsed.english.toLowerCase();
+      if (!seen.add(key)) {
+        duplicates.add(parsed.english);
+        continue;
       }
+      words.add(parsed);
     }
 
     if (words.isEmpty) {
       issues.add(const ImportIssue('No valid words found'));
     }
-    return ImportedBank(name: name, words: words, issues: issues);
+    return ImportedBank(
+      name: name,
+      words: words,
+      issues: issues,
+      duplicateWords: duplicates,
+      hadBom: hadBom,
+      format: 'json',
+    );
   }
 
   ImportedBank parseCsv(String content, {String fallbackName = 'Imported bank'}) {
+    final hadBom = content.startsWith('\uFEFF');
+    final source = stripBom(content);
+    return parseDelimited(
+      source,
+      fallbackName: fallbackName,
+      delimiter: detectDelimiter(source),
+      format: detectDelimiter(source) == '\t' ? 'tsv' : 'csv',
+      hadBom: hadBom,
+    );
+  }
+
+  ImportedBank parseDelimited(
+    String content, {
+    String fallbackName = 'Imported bank',
+    required String delimiter,
+    String format = 'csv',
+    bool hadBom = false,
+  }) {
     final issues = <ImportIssue>[];
-    final rows = csv.decode(content);
+    final decoder = CsvDecoder(
+      fieldDelimiter: delimiter,
+      dynamicTyping: false,
+    );
+    late final List<List<dynamic>> rows;
+    try {
+      rows = decoder.convert(content);
+    } catch (error) {
+      return ImportedBank(
+        name: fallbackName,
+        words: const [],
+        issues: [ImportIssue('Unable to parse delimited text: $error')],
+        hadBom: hadBom,
+        delimiter: delimiter,
+        format: format,
+      );
+    }
     if (rows.isEmpty) {
       return ImportedBank(
         name: fallbackName,
         words: const [],
         issues: const [ImportIssue('CSV is empty')],
+        hadBom: hadBom,
+        delimiter: delimiter,
+        format: format,
       );
     }
 
@@ -117,6 +200,8 @@ class WordBankImporter {
     var phoneticIdx = 2;
     var audioIdx = 3;
     var tagIdx = 4;
+    var unitIdx = -1;
+    var groupIdx = -1;
     var start = 0;
 
     if (hasHeader) {
@@ -126,18 +211,25 @@ class WordBankImporter {
       phoneticIdx = _indexOf(header, const ['phonetic', 'ipa']);
       audioIdx = _indexOf(header, const ['audio']);
       tagIdx = _indexOf(header, const ['tag']);
+      unitIdx = _indexOf(header, const ['unit']);
+      groupIdx = _indexOf(header, const ['group']);
       if (englishIdx < 0 || chineseIdx < 0) {
         return ImportedBank(
           name: fallbackName,
           words: const [],
           issues: const [
-            ImportIssue('CSV header must include english and chinese columns'),
+            ImportIssue('CSV header must include english/word and chinese/meaning columns'),
           ],
+          hadBom: hadBom,
+          delimiter: delimiter,
+          format: format,
         );
       }
     }
 
     final words = <VocabWord>[];
+    final seen = <String>{};
+    final duplicates = <String>[];
     for (var i = start; i < rows.length; i++) {
       final row = rows[i];
       if (row.every((cell) => cell.toString().trim().isEmpty)) {
@@ -154,19 +246,48 @@ class WordBankImporter {
         phonetic: cell(phoneticIdx),
         audio: cell(audioIdx),
         tag: cell(tagIdx),
+        unit: int.tryParse(cell(unitIdx)),
+        group: int.tryParse(cell(groupIdx)),
         order: words.length,
         row: i + 1,
         issues: issues,
       );
-      if (parsed != null) {
-        words.add(parsed);
+      if (parsed == null) continue;
+      final key = parsed.english.toLowerCase();
+      if (!seen.add(key)) {
+        duplicates.add(parsed.english);
+        continue;
       }
+      words.add(parsed);
     }
 
     if (words.isEmpty) {
       issues.add(const ImportIssue('No valid words found'));
     }
-    return ImportedBank(name: fallbackName, words: words, issues: issues);
+    return ImportedBank(
+      name: fallbackName,
+      words: words,
+      issues: issues,
+      duplicateWords: duplicates,
+      hadBom: hadBom,
+      delimiter: delimiter,
+      format: format,
+    );
+  }
+
+  String stripBom(String content) {
+    if (content.startsWith('\uFEFF')) {
+      return content.substring(1);
+    }
+    return content;
+  }
+
+  String detectDelimiter(String content) {
+    final firstLine = stripBom(content).split(RegExp(r'\r?\n')).first;
+    final tabs = '\t'.allMatches(firstLine).length;
+    final commas = ','.allMatches(firstLine).length;
+    if (tabs > commas) return '\t';
+    return ',';
   }
 
   VocabWord? _wordFromFields({
@@ -175,13 +296,15 @@ class WordBankImporter {
     required String phonetic,
     required String audio,
     required String tag,
+    required int? unit,
+    required int? group,
     required int order,
     required int row,
     required List<ImportIssue> issues,
   }) {
     if (english.isEmpty || chinese.isEmpty) {
       issues.add(
-        ImportIssue('Each word needs english and chinese', row: row),
+        ImportIssue('Each word needs english/word and chinese/meaning', row: row),
       );
       return null;
     }
@@ -193,6 +316,8 @@ class WordBankImporter {
       audio: audio.isEmpty ? null : audio,
       tag: tag.isEmpty ? null : tag,
       order: order,
+      unit: unit,
+      group: group,
     );
   }
 
@@ -204,6 +329,19 @@ class WordBankImporter {
       }
     }
     return '';
+  }
+
+  int? _int(Map<String, dynamic> map, List<String> keys) {
+    for (final key in keys) {
+      final value = map[key];
+      if (value is int) return value;
+      if (value is num) return value.toInt();
+      if (value != null) {
+        final parsed = int.tryParse(value.toString().trim());
+        if (parsed != null) return parsed;
+      }
+    }
+    return null;
   }
 
   int _indexOf(List<String> header, List<String> aliases) {

@@ -9,8 +9,9 @@ import '../widgets/launch_card.dart';
 import '../widgets/mastery_card.dart';
 import '../widgets/progress_ring.dart';
 import 'familiar_filter_screen.dart';
-import 'import_screen.dart';
+import 'report_settings_screen.dart';
 import 'review_screen.dart';
+import 'wordbank_manager_screen.dart';
 import 'shuffle_screen.dart';
 import 'word_check_screen.dart';
 import '../core/shuffle_drill.dart';
@@ -38,15 +39,31 @@ class DashboardScreen extends StatelessWidget {
         title: const Text('Vocab Sprint'),
         actions: [
           IconButton(
-            tooltip: '导入词库',
+            key: const Key('open-report-settings'),
+            tooltip: '学情报告与设置',
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => ImportScreen(controller: controller),
+                  builder: (_) => ReportSettingsScreen(
+                    controller: controller,
+                    speech: speech,
+                  ),
                 ),
               );
             },
-            icon: const Icon(Icons.file_upload_outlined),
+            icon: const Icon(Icons.assessment_outlined),
+          ),
+          IconButton(
+            key: const Key('open-wordbank-manager'),
+            tooltip: '词库管理与导入',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => WordbankManagerScreen(controller: controller),
+                ),
+              );
+            },
+            icon: const Icon(Icons.library_books_outlined),
           ),
         ],
       ),
@@ -208,6 +225,14 @@ class _HeroHeader extends StatelessWidget {
 
   final AppController controller;
 
+  void _openManager(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WordbankManagerScreen(controller: controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final compact = AppBreakpoints.isCompact(context);
@@ -288,6 +313,19 @@ class _HeroHeader extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: const Color(0xFFD5EDE4),
                 ),
+          ),
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('hero-bank-manager'),
+              onPressed: () => _openManager(context),
+              icon: const Icon(Icons.swap_horiz, color: Colors.white),
+              label: const Text(
+                '切换词库 / 导入',
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+              ),
+            ),
           ),
         ],
       ),

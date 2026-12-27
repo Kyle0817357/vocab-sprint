@@ -6,7 +6,9 @@ abstract class VocabStore {
   Future<List<WordBank>> listBanks();
   Future<WordBank?> getBank(String id);
   Future<void> upsertBank(WordBank bank, List<VocabWord> words);
+  Future<void> deleteBank(String id);
   Future<List<VocabWord>> wordsForBank(String bankId);
+  Future<List<VocabWord>> allWords();
 
   Future<String?> activeBankId();
   Future<void> setActiveBankId(String id);
@@ -20,9 +22,17 @@ abstract class VocabStore {
 
   Future<void> addStudyDuration(Duration duration);
   Future<Duration> totalStudyDuration();
+  Future<void> setStudyDuration(Duration duration);
 
   Future<void> recordReviewCheckin(DateTime day);
   Future<Set<String>> reviewCheckinDays();
+  Future<void> replaceReviewCheckins(Iterable<String> days);
+
+  Future<SpeechSettings> speechSettings();
+  Future<void> setSpeechSettings(SpeechSettings settings);
+
+  Future<BackupSnapshot> exportBackup(DateTime now);
+  Future<void> restoreBackup(BackupSnapshot snapshot);
 }
 
 String dayKey(DateTime date) {

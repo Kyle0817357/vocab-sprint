@@ -1,0 +1,848 @@
+{
+  "name": "初中高频核心（示例 84 词）",
+  "locale": "en-zh",
+  "license": "CC0-1.0",
+  "description": "Self-authored middle-school core English words with original Chinese glosses.",
+  "words": [
+    {
+      "word": "ability",
+      "english": "ability",
+      "phonetic": "/əˈbɪləti/",
+      "meaning": "能力",
+      "chinese": "能力",
+      "unit": 1,
+      "group": 1,
+      "tag": "mind"
+    },
+    {
+      "word": "accept",
+      "english": "accept",
+      "phonetic": "/əkˈsept/",
+      "meaning": "接受",
+      "chinese": "接受",
+      "unit": 1,
+      "group": 1,
+      "tag": "verbs"
+    },
+    {
+      "word": "accident",
+      "english": "accident",
+      "phonetic": "/ˈæksɪdənt/",
+      "meaning": "事故",
+      "chinese": "事故",
+      "unit": 1,
+      "group": 1,
+      "tag": "events"
+    },
+    {
+      "word": "achieve",
+      "english": "achieve",
+      "phonetic": "/əˈtʃiv/",
+      "meaning": "达成",
+      "chinese": "达成",
+      "unit": 1,
+      "group": 1,
+      "tag": "verbs"
+    },
+    {
+      "word": "advice",
+      "english": "advice",
+      "phonetic": "/ədˈvaɪs/",
+      "meaning": "建议",
+      "chinese": "建议",
+      "unit": 1,
+      "group": 1,
+      "tag": "talk"
+    },
+    {
+      "word": "against",
+      "english": "against",
+      "phonetic": "/əˈɡenst/",
+      "meaning": "反对；靠着",
+      "chinese": "反对；靠着",
+      "unit": 1,
+      "group": 1,
+      "tag": "prep"
+    },
+    {
+      "word": "airport",
+      "english": "airport",
+      "phonetic": "/ˈerpɔrt/",
+      "meaning": "机场",
+      "chinese": "机场",
+      "unit": 1,
+      "group": 1,
+      "tag": "travel"
+    },
+    {
+      "word": "almost",
+      "english": "almost",
+      "phonetic": "/ˈɔlmoʊst/",
+      "meaning": "几乎",
+      "chinese": "几乎",
+      "unit": 1,
+      "group": 2,
+      "tag": "adv"
+    },
+    {
+      "word": "already",
+      "english": "already",
+      "phonetic": "/ɔlˈredi/",
+      "meaning": "已经",
+      "chinese": "已经",
+      "unit": 1,
+      "group": 2,
+      "tag": "adv"
+    },
+    {
+      "word": "although",
+      "english": "although",
+      "phonetic": "/ɔlˈðoʊ/",
+      "meaning": "虽然",
+      "chinese": "虽然",
+      "unit": 1,
+      "group": 2,
+      "tag": "conj"
+    },
+    {
+      "word": "ancient",
+      "english": "ancient",
+      "phonetic": "/ˈeɪnʃənt/",
+      "meaning": "古代的",
+      "chinese": "古代的",
+      "unit": 1,
+      "group": 2,
+      "tag": "time"
+    },
+    {
+      "word": "announce",
+      "english": "announce",
+      "phonetic": "/əˈnaʊns/",
+      "meaning": "宣布",
+      "chinese": "宣布",
+      "unit": 1,
+      "group": 2,
+      "tag": "verbs"
+    },
+    {
+      "word": "anxious",
+      "english": "anxious",
+      "phonetic": "/ˈæŋkʃəs/",
+      "meaning": "焦虑的",
+      "chinese": "焦虑的",
+      "unit": 1,
+      "group": 2,
+      "tag": "feelings"
+    },
+    {
+      "word": "appear",
+      "english": "appear",
+      "phonetic": "/əˈpɪr/",
+      "meaning": "出现",
+      "chinese": "出现",
+      "unit": 1,
+      "group": 2,
+      "tag": "verbs"
+    },
+    {
+      "word": "argue",
+      "english": "argue",
+      "phonetic": "/ˈɑrɡju/",
+      "meaning": "争论",
+      "chinese": "争论",
+      "unit": 1,
+      "group": 3,
+      "tag": "verbs"
+    },
+    {
+      "word": "arrange",
+      "english": "arrange",
+      "phonetic": "/əˈreɪndʒ/",
+      "meaning": "安排",
+      "chinese": "安排",
+      "unit": 1,
+      "group": 3,
+      "tag": "verbs"
+    },
+    {
+      "word": "article",
+      "english": "article",
+      "phonetic": "/ˈɑrtɪkl/",
+      "meaning": "文章；物品",
+      "chinese": "文章；物品",
+      "unit": 1,
+      "group": 3,
+      "tag": "school"
+    },
+    {
+      "word": "attend",
+      "english": "attend",
+      "phonetic": "/əˈtend/",
+      "meaning": "出席",
+      "chinese": "出席",
+      "unit": 1,
+      "group": 3,
+      "tag": "verbs"
+    },
+    {
+      "word": "average",
+      "english": "average",
+      "phonetic": "/ˈævərɪdʒ/",
+      "meaning": "平均的",
+      "chinese": "平均的",
+      "unit": 1,
+      "group": 3,
+      "tag": "math"
+    },
+    {
+      "word": "balance",
+      "english": "balance",
+      "phonetic": "/ˈbæləns/",
+      "meaning": "平衡",
+      "chinese": "平衡",
+      "unit": 1,
+      "group": 3,
+      "tag": "abstract"
+    },
+    {
+      "word": "bargain",
+      "english": "bargain",
+      "phonetic": "/ˈbɑrɡən/",
+      "meaning": "讨价还价",
+      "chinese": "讨价还价",
+      "unit": 1,
+      "group": 3,
+      "tag": "town"
+    },
+    {
+      "word": "behave",
+      "english": "behave",
+      "phonetic": "/bɪˈheɪv/",
+      "meaning": "表现",
+      "chinese": "表现",
+      "unit": 1,
+      "group": 4,
+      "tag": "verbs"
+    },
+    {
+      "word": "believe",
+      "english": "believe",
+      "phonetic": "/bɪˈliv/",
+      "meaning": "相信",
+      "chinese": "相信",
+      "unit": 1,
+      "group": 4,
+      "tag": "verbs"
+    },
+    {
+      "word": "benefit",
+      "english": "benefit",
+      "phonetic": "/ˈbenɪfɪt/",
+      "meaning": "益处",
+      "chinese": "益处",
+      "unit": 1,
+      "group": 4,
+      "tag": "abstract"
+    },
+    {
+      "word": "beyond",
+      "english": "beyond",
+      "phonetic": "/bɪˈjɑnd/",
+      "meaning": "超出",
+      "chinese": "超出",
+      "unit": 1,
+      "group": 4,
+      "tag": "prep"
+    },
+    {
+      "word": "breathe",
+      "english": "breathe",
+      "phonetic": "/brið/",
+      "meaning": "呼吸",
+      "chinese": "呼吸",
+      "unit": 1,
+      "group": 4,
+      "tag": "body"
+    },
+    {
+      "word": "calendar",
+      "english": "calendar",
+      "phonetic": "/ˈkælɪndər/",
+      "meaning": "日历",
+      "chinese": "日历",
+      "unit": 1,
+      "group": 4,
+      "tag": "time"
+    },
+    {
+      "word": "cancel",
+      "english": "cancel",
+      "phonetic": "/ˈkænsl/",
+      "meaning": "取消",
+      "chinese": "取消",
+      "unit": 1,
+      "group": 4,
+      "tag": "verbs"
+    },
+    {
+      "word": "captain",
+      "english": "captain",
+      "phonetic": "/ˈkæptɪn/",
+      "meaning": "队长",
+      "chinese": "队长",
+      "unit": 2,
+      "group": 5,
+      "tag": "people"
+    },
+    {
+      "word": "career",
+      "english": "career",
+      "phonetic": "/kəˈrɪr/",
+      "meaning": "职业",
+      "chinese": "职业",
+      "unit": 2,
+      "group": 5,
+      "tag": "work"
+    },
+    {
+      "word": "ceiling",
+      "english": "ceiling",
+      "phonetic": "/ˈsilɪŋ/",
+      "meaning": "天花板",
+      "chinese": "天花板",
+      "unit": 2,
+      "group": 5,
+      "tag": "home"
+    },
+    {
+      "word": "century",
+      "english": "century",
+      "phonetic": "/ˈsentʃəri/",
+      "meaning": "世纪",
+      "chinese": "世纪",
+      "unit": 2,
+      "group": 5,
+      "tag": "time"
+    },
+    {
+      "word": "challenge",
+      "english": "challenge",
+      "phonetic": "/ˈtʃælɪndʒ/",
+      "meaning": "挑战",
+      "chinese": "挑战",
+      "unit": 2,
+      "group": 5,
+      "tag": "abstract"
+    },
+    {
+      "word": "channel",
+      "english": "channel",
+      "phonetic": "/ˈtʃænl/",
+      "meaning": "频道；水道",
+      "chinese": "频道；水道",
+      "unit": 2,
+      "group": 5,
+      "tag": "media"
+    },
+    {
+      "word": "chapter",
+      "english": "chapter",
+      "phonetic": "/ˈtʃæptər/",
+      "meaning": "章节",
+      "chinese": "章节",
+      "unit": 2,
+      "group": 5,
+      "tag": "school"
+    },
+    {
+      "word": "climate",
+      "english": "climate",
+      "phonetic": "/ˈklaɪmət/",
+      "meaning": "气候",
+      "chinese": "气候",
+      "unit": 2,
+      "group": 6,
+      "tag": "nature"
+    },
+    {
+      "word": "comfort",
+      "english": "comfort",
+      "phonetic": "/ˈkʌmfərt/",
+      "meaning": "舒适",
+      "chinese": "舒适",
+      "unit": 2,
+      "group": 6,
+      "tag": "feelings"
+    },
+    {
+      "word": "compare",
+      "english": "compare",
+      "phonetic": "/kəmˈper/",
+      "meaning": "比较",
+      "chinese": "比较",
+      "unit": 2,
+      "group": 6,
+      "tag": "verbs"
+    },
+    {
+      "word": "compete",
+      "english": "compete",
+      "phonetic": "/kəmˈpit/",
+      "meaning": "竞争",
+      "chinese": "竞争",
+      "unit": 2,
+      "group": 6,
+      "tag": "verbs"
+    },
+    {
+      "word": "complain",
+      "english": "complain",
+      "phonetic": "/kəmˈpleɪn/",
+      "meaning": "抱怨",
+      "chinese": "抱怨",
+      "unit": 2,
+      "group": 6,
+      "tag": "verbs"
+    },
+    {
+      "word": "concert",
+      "english": "concert",
+      "phonetic": "/ˈkɑnsərt/",
+      "meaning": "音乐会",
+      "chinese": "音乐会",
+      "unit": 2,
+      "group": 6,
+      "tag": "arts"
+    },
+    {
+      "word": "condition",
+      "english": "condition",
+      "phonetic": "/kənˈdɪʃn/",
+      "meaning": "条件；状况",
+      "chinese": "条件；状况",
+      "unit": 2,
+      "group": 6,
+      "tag": "abstract"
+    },
+    {
+      "word": "connect",
+      "english": "connect",
+      "phonetic": "/kəˈnekt/",
+      "meaning": "连接",
+      "chinese": "连接",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "consider",
+      "english": "consider",
+      "phonetic": "/kənˈsɪdər/",
+      "meaning": "考虑",
+      "chinese": "考虑",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "contain",
+      "english": "contain",
+      "phonetic": "/kənˈteɪn/",
+      "meaning": "包含",
+      "chinese": "包含",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "continent",
+      "english": "continent",
+      "phonetic": "/ˈkɑntɪnənt/",
+      "meaning": "大陆",
+      "chinese": "大陆",
+      "unit": 2,
+      "group": 7,
+      "tag": "places"
+    },
+    {
+      "word": "control",
+      "english": "control",
+      "phonetic": "/kənˈtroʊl/",
+      "meaning": "控制",
+      "chinese": "控制",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "conversation",
+      "english": "conversation",
+      "phonetic": "/ˌkɑnvərˈseɪʃn/",
+      "meaning": "对话",
+      "chinese": "对话",
+      "unit": 2,
+      "group": 7,
+      "tag": "talk"
+    },
+    {
+      "word": "courageous",
+      "english": "courageous",
+      "phonetic": "/kəˈreɪdʒəs/",
+      "meaning": "勇敢的",
+      "chinese": "勇敢的",
+      "unit": 2,
+      "group": 7,
+      "tag": "feelings"
+    },
+    {
+      "word": "culture",
+      "english": "culture",
+      "phonetic": "/ˈkʌltʃər/",
+      "meaning": "文化",
+      "chinese": "文化",
+      "unit": 2,
+      "group": 8,
+      "tag": "society"
+    },
+    {
+      "word": "curious",
+      "english": "curious",
+      "phonetic": "/ˈkjʊriəs/",
+      "meaning": "好奇的",
+      "chinese": "好奇的",
+      "unit": 2,
+      "group": 8,
+      "tag": "feelings"
+    },
+    {
+      "word": "custom",
+      "english": "custom",
+      "phonetic": "/ˈkʌstəm/",
+      "meaning": "习俗",
+      "chinese": "习俗",
+      "unit": 2,
+      "group": 8,
+      "tag": "society"
+    },
+    {
+      "word": "damage",
+      "english": "damage",
+      "phonetic": "/ˈdæmɪdʒ/",
+      "meaning": "损坏",
+      "chinese": "损坏",
+      "unit": 2,
+      "group": 8,
+      "tag": "verbs"
+    },
+    {
+      "word": "decide",
+      "english": "decide",
+      "phonetic": "/dɪˈsaɪd/",
+      "meaning": "决定",
+      "chinese": "决定",
+      "unit": 2,
+      "group": 8,
+      "tag": "verbs"
+    },
+    {
+      "word": "declare",
+      "english": "declare",
+      "phonetic": "/dɪˈkler/",
+      "meaning": "声明",
+      "chinese": "声明",
+      "unit": 2,
+      "group": 8,
+      "tag": "verbs"
+    },
+    {
+      "word": "decrease",
+      "english": "decrease",
+      "phonetic": "/dɪˈkris/",
+      "meaning": "减少",
+      "chinese": "减少",
+      "unit": 2,
+      "group": 8,
+      "tag": "verbs"
+    },
+    {
+      "word": "defeat",
+      "english": "defeat",
+      "phonetic": "/dɪˈfit/",
+      "meaning": "击败",
+      "chinese": "击败",
+      "unit": 3,
+      "group": 9,
+      "tag": "verbs"
+    },
+    {
+      "word": "defend",
+      "english": "defend",
+      "phonetic": "/dɪˈfend/",
+      "meaning": "防御",
+      "chinese": "防御",
+      "unit": 3,
+      "group": 9,
+      "tag": "verbs"
+    },
+    {
+      "word": "degree",
+      "english": "degree",
+      "phonetic": "/dɪˈɡri/",
+      "meaning": "程度；学位",
+      "chinese": "程度；学位",
+      "unit": 3,
+      "group": 9,
+      "tag": "school"
+    },
+    {
+      "word": "delay",
+      "english": "delay",
+      "phonetic": "/dɪˈleɪ/",
+      "meaning": "推迟",
+      "chinese": "推迟",
+      "unit": 3,
+      "group": 9,
+      "tag": "verbs"
+    },
+    {
+      "word": "delicious",
+      "english": "delicious",
+      "phonetic": "/dɪˈlɪʃəs/",
+      "meaning": "美味的",
+      "chinese": "美味的",
+      "unit": 3,
+      "group": 9,
+      "tag": "food"
+    },
+    {
+      "word": "demand",
+      "english": "demand",
+      "phonetic": "/dɪˈmænd/",
+      "meaning": "要求",
+      "chinese": "要求",
+      "unit": 3,
+      "group": 9,
+      "tag": "verbs"
+    },
+    {
+      "word": "depend",
+      "english": "depend",
+      "phonetic": "/dɪˈpend/",
+      "meaning": "依靠",
+      "chinese": "依靠",
+      "unit": 3,
+      "group": 9,
+      "tag": "verbs"
+    },
+    {
+      "word": "describe",
+      "english": "describe",
+      "phonetic": "/dɪˈskraɪb/",
+      "meaning": "描述",
+      "chinese": "描述",
+      "unit": 3,
+      "group": 10,
+      "tag": "verbs"
+    },
+    {
+      "word": "deserted",
+      "english": "deserted",
+      "phonetic": "/dɪˈzɜrtɪd/",
+      "meaning": "荒废的",
+      "chinese": "荒废的",
+      "unit": 3,
+      "group": 10,
+      "tag": "places"
+    },
+    {
+      "word": "design",
+      "english": "design",
+      "phonetic": "/dɪˈzaɪn/",
+      "meaning": "设计",
+      "chinese": "设计",
+      "unit": 3,
+      "group": 10,
+      "tag": "verbs"
+    },
+    {
+      "word": "destroy",
+      "english": "destroy",
+      "phonetic": "/dɪˈstrɔɪ/",
+      "meaning": "毁坏",
+      "chinese": "毁坏",
+      "unit": 3,
+      "group": 10,
+      "tag": "verbs"
+    },
+    {
+      "word": "develop",
+      "english": "develop",
+      "phonetic": "/dɪˈveləp/",
+      "meaning": "发展",
+      "chinese": "发展",
+      "unit": 3,
+      "group": 10,
+      "tag": "verbs"
+    },
+    {
+      "word": "dialogue",
+      "english": "dialogue",
+      "phonetic": "/ˈdaɪəlɔɡ/",
+      "meaning": "对话",
+      "chinese": "对话",
+      "unit": 3,
+      "group": 10,
+      "tag": "talk"
+    },
+    {
+      "word": "diary",
+      "english": "diary",
+      "phonetic": "/ˈdaɪəri/",
+      "meaning": "日记",
+      "chinese": "日记",
+      "unit": 3,
+      "group": 10,
+      "tag": "school"
+    },
+    {
+      "word": "differ",
+      "english": "differ",
+      "phonetic": "/ˈdɪfər/",
+      "meaning": "不同",
+      "chinese": "不同",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "direct",
+      "english": "direct",
+      "phonetic": "/dəˈrekt/",
+      "meaning": "直接的；指导",
+      "chinese": "直接的；指导",
+      "unit": 3,
+      "group": 11,
+      "tag": "adj"
+    },
+    {
+      "word": "disappear",
+      "english": "disappear",
+      "phonetic": "/ˌdɪsəˈpɪr/",
+      "meaning": "消失",
+      "chinese": "消失",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "discover",
+      "english": "discover",
+      "phonetic": "/dɪˈskʌvər/",
+      "meaning": "发现",
+      "chinese": "发现",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "discuss",
+      "english": "discuss",
+      "phonetic": "/dɪˈskʌs/",
+      "meaning": "讨论",
+      "chinese": "讨论",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "disease",
+      "english": "disease",
+      "phonetic": "/dɪˈziz/",
+      "meaning": "疾病",
+      "chinese": "疾病",
+      "unit": 3,
+      "group": 11,
+      "tag": "health"
+    },
+    {
+      "word": "distance",
+      "english": "distance",
+      "phonetic": "/ˈdɪstəns/",
+      "meaning": "距离",
+      "chinese": "距离",
+      "unit": 3,
+      "group": 11,
+      "tag": "space"
+    },
+    {
+      "word": "divide",
+      "english": "divide",
+      "phonetic": "/dɪˈvaɪd/",
+      "meaning": "分开",
+      "chinese": "分开",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "doubt",
+      "english": "doubt",
+      "phonetic": "/daʊt/",
+      "meaning": "怀疑",
+      "chinese": "怀疑",
+      "unit": 3,
+      "group": 12,
+      "tag": "mind"
+    },
+    {
+      "word": "eager",
+      "english": "eager",
+      "phonetic": "/ˈiɡər/",
+      "meaning": "渴望的",
+      "chinese": "渴望的",
+      "unit": 3,
+      "group": 12,
+      "tag": "feelings"
+    },
+    {
+      "word": "earn",
+      "english": "earn",
+      "phonetic": "/ɜrn/",
+      "meaning": "挣得",
+      "chinese": "挣得",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "effort",
+      "english": "effort",
+      "phonetic": "/ˈefərt/",
+      "meaning": "努力",
+      "chinese": "努力",
+      "unit": 3,
+      "group": 12,
+      "tag": "abstract"
+    },
+    {
+      "word": "elect",
+      "english": "elect",
+      "phonetic": "/ɪˈlekt/",
+      "meaning": "选举",
+      "chinese": "选举",
+      "unit": 3,
+      "group": 12,
+      "tag": "society"
+    },
+    {
+      "word": "embarrass",
+      "english": "embarrass",
+      "phonetic": "/ɪmˈbærəs/",
+      "meaning": "使尴尬",
+      "chinese": "使尴尬",
+      "unit": 3,
+      "group": 12,
+      "tag": "feelings"
+    }
+  ]
+}

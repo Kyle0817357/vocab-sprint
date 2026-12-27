@@ -18,6 +18,8 @@ class VocabWord {
     this.tag,
     this.order = 0,
     this.bankId = '',
+    this.unit,
+    this.group,
   });
 
   final String id;
@@ -28,6 +30,8 @@ class VocabWord {
   final String? tag;
   final int order;
   final String bankId;
+  final int? unit;
+  final int? group;
 
   VocabWord copyWith({
     String? id,
@@ -38,6 +42,8 @@ class VocabWord {
     String? tag,
     int? order,
     String? bankId,
+    int? unit,
+    int? group,
   }) {
     return VocabWord(
       id: id ?? this.id,
@@ -48,6 +54,8 @@ class VocabWord {
       tag: tag ?? this.tag,
       order: order ?? this.order,
       bankId: bankId ?? this.bankId,
+      unit: unit ?? this.unit,
+      group: group ?? this.group,
     );
   }
 
@@ -60,6 +68,8 @@ class VocabWord {
         'audio': audio,
         'tag': tag,
         'sort_order': order,
+        'unit': unit,
+        'group_no': group,
       };
 
   factory VocabWord.fromMap(Map<String, Object?> map) {
@@ -72,6 +82,8 @@ class VocabWord {
       audio: map['audio'] as String?,
       tag: map['tag'] as String?,
       order: (map['sort_order'] as int?) ?? 0,
+      unit: map['unit'] as int?,
+      group: (map['group_no'] as int?) ?? (map['group'] as int?),
     );
   }
 }
@@ -88,6 +100,23 @@ class WordBank {
   final String name;
   final String source;
   final DateTime createdAt;
+
+  bool get isBundled => source.startsWith('bundled');
+}
+
+class BankOverview {
+  const BankOverview({
+    required this.bank,
+    required this.wordCount,
+    required this.masteredCount,
+  });
+
+  final WordBank bank;
+  final int wordCount;
+  final int masteredCount;
+
+  double get masteryPercent =>
+      wordCount == 0 ? 0 : masteredCount / wordCount;
 }
 
 class WordState {
@@ -223,9 +252,76 @@ class ImportedBank {
     required this.name,
     required this.words,
     this.issues = const [],
+    this.duplicateWords = const [],
+    this.hadBom = false,
+    this.delimiter = ',',
+    this.format = 'csv',
   });
 
   final String name;
   final List<VocabWord> words;
   final List<ImportIssue> issues;
+  final List<String> duplicateWords;
+  final bool hadBom;
+  final String delimiter;
+  final String format;
+
+  List<VocabWord> get previewRows => words.take(5).toList(growable: false);
+  int get validCount => words.length;
+  int get duplicateCount => duplicateWords.length;
+  int get malformedCount => issues.where((issue) => issue.row != null).length;
+}
+
+class SpeechSettings {
+  const SpeechSettings({
+    this.rate = 1.0,
+    this.autoPlayOnReveal = false,
+  });
+
+  final double rate;
+  final bool autoPlayOnReveal;
+
+  SpeechSettings copyWith({double? rate, bool? autoPlayOnReveal}) {
+    return SpeechSettings(
+      rate: rate ?? this.rate,
+      autoPlayOnReveal: autoPlayOnReveal ?? this.autoPlayOnReveal,
+    );
+  }
+}
+
+class HardWordEntry {
+  const HardWordEntry({
+    required this.word,
+    required this.missCount,
+  });
+
+  final VocabWord word;
+  final int missCount;
+}
+
+class BackupSnapshot {
+  const BackupSnapshot({
+    required this.exportedAt,
+    required this.activeBankId,
+    required this.studyMode,
+    required this.studyDuration,
+    required this.speechSettings,
+    required this.reviewCheckins,
+    required this.banks,
+    required this.words,
+    required this.states,
+  });
+
+  static const formatId = 'vocab-sprint-backup';
+  static const version = 1;
+
+  final DateTime exportedAt;
+  final String? activeBankId;
+  final StudyMode studyMode;
+  final Duration studyDuration;
+  final SpeechSettings speechSettings;
+  final List<String> reviewCheckins;
+  final List<WordBank> banks;
+  final List<VocabWord> words;
+  final List<WordState> states;
 }

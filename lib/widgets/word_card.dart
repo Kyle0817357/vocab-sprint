@@ -12,12 +12,14 @@ class ThreeTapWordCard extends StatefulWidget {
     required this.onSpeak,
     this.mode = StudyMode.selfStudy,
     this.onStageChanged,
+    this.autoPlayOnReveal = false,
   });
 
   final VocabWord word;
   final Future<void> Function() onSpeak;
   final StudyMode mode;
   final ValueChanged<CardTapStage>? onStageChanged;
+  final bool autoPlayOnReveal;
 
   @override
   State<ThreeTapWordCard> createState() => ThreeTapWordCardState();
@@ -41,6 +43,9 @@ class ThreeTapWordCardState extends State<ThreeTapWordCard> {
         setState(() => stage = CardTapStage.spoken);
       case CardTapStage.spoken:
         setState(() => stage = CardTapStage.meaning);
+        if (widget.autoPlayOnReveal) {
+          await widget.onSpeak();
+        }
       case CardTapStage.meaning:
         setState(() => stage = CardTapStage.recall);
       case CardTapStage.recall:

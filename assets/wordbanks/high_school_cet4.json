@@ -1,0 +1,848 @@
+{
+  "name": "高中与四级基础（示例 84 词）",
+  "locale": "en-zh",
+  "license": "CC0-1.0",
+  "description": "Self-authored high-school and CET-4 foundation English words with original Chinese glosses.",
+  "words": [
+    {
+      "word": "abandon",
+      "english": "abandon",
+      "phonetic": "/əˈbændən/",
+      "meaning": "放弃",
+      "chinese": "放弃",
+      "unit": 1,
+      "group": 1,
+      "tag": "verbs"
+    },
+    {
+      "word": "abstract",
+      "english": "abstract",
+      "phonetic": "/ˈæbstrækt/",
+      "meaning": "抽象的",
+      "chinese": "抽象的",
+      "unit": 1,
+      "group": 1,
+      "tag": "academic"
+    },
+    {
+      "word": "academic",
+      "english": "academic",
+      "phonetic": "/ˌækəˈdemɪk/",
+      "meaning": "学术的",
+      "chinese": "学术的",
+      "unit": 1,
+      "group": 1,
+      "tag": "academic"
+    },
+    {
+      "word": "accompany",
+      "english": "accompany",
+      "phonetic": "/əˈkʌmpəni/",
+      "meaning": "陪伴",
+      "chinese": "陪伴",
+      "unit": 1,
+      "group": 1,
+      "tag": "verbs"
+    },
+    {
+      "word": "accomplish",
+      "english": "accomplish",
+      "phonetic": "/əˈkɑmplɪʃ/",
+      "meaning": "完成",
+      "chinese": "完成",
+      "unit": 1,
+      "group": 1,
+      "tag": "verbs"
+    },
+    {
+      "word": "accurate",
+      "english": "accurate",
+      "phonetic": "/ˈækjərət/",
+      "meaning": "准确的",
+      "chinese": "准确的",
+      "unit": 1,
+      "group": 1,
+      "tag": "academic"
+    },
+    {
+      "word": "accuse",
+      "english": "accuse",
+      "phonetic": "/əˈkjuz/",
+      "meaning": "指责",
+      "chinese": "指责",
+      "unit": 1,
+      "group": 1,
+      "tag": "verbs"
+    },
+    {
+      "word": "acquire",
+      "english": "acquire",
+      "phonetic": "/əˈkwaɪər/",
+      "meaning": "获得",
+      "chinese": "获得",
+      "unit": 1,
+      "group": 2,
+      "tag": "verbs"
+    },
+    {
+      "word": "adapt",
+      "english": "adapt",
+      "phonetic": "/əˈdæpt/",
+      "meaning": "适应",
+      "chinese": "适应",
+      "unit": 1,
+      "group": 2,
+      "tag": "verbs"
+    },
+    {
+      "word": "adequate",
+      "english": "adequate",
+      "phonetic": "/ˈædɪkwət/",
+      "meaning": "足够的",
+      "chinese": "足够的",
+      "unit": 1,
+      "group": 2,
+      "tag": "academic"
+    },
+    {
+      "word": "adjust",
+      "english": "adjust",
+      "phonetic": "/əˈdʒʌst/",
+      "meaning": "调整",
+      "chinese": "调整",
+      "unit": 1,
+      "group": 2,
+      "tag": "verbs"
+    },
+    {
+      "word": "admire",
+      "english": "admire",
+      "phonetic": "/ədˈmaɪər/",
+      "meaning": "钦佩",
+      "chinese": "钦佩",
+      "unit": 1,
+      "group": 2,
+      "tag": "feelings"
+    },
+    {
+      "word": "adopt",
+      "english": "adopt",
+      "phonetic": "/əˈdɑpt/",
+      "meaning": "采纳；收养",
+      "chinese": "采纳；收养",
+      "unit": 1,
+      "group": 2,
+      "tag": "verbs"
+    },
+    {
+      "word": "advance",
+      "english": "advance",
+      "phonetic": "/ədˈvæns/",
+      "meaning": "前进；进步",
+      "chinese": "前进；进步",
+      "unit": 1,
+      "group": 2,
+      "tag": "verbs"
+    },
+    {
+      "word": "advantage",
+      "english": "advantage",
+      "phonetic": "/ədˈvæntɪdʒ/",
+      "meaning": "优势",
+      "chinese": "优势",
+      "unit": 1,
+      "group": 3,
+      "tag": "abstract"
+    },
+    {
+      "word": "advertise",
+      "english": "advertise",
+      "phonetic": "/ˈædvərtaɪz/",
+      "meaning": "做广告",
+      "chinese": "做广告",
+      "unit": 1,
+      "group": 3,
+      "tag": "media"
+    },
+    {
+      "word": "advocate",
+      "english": "advocate",
+      "phonetic": "/ˈædvəkeɪt/",
+      "meaning": "提倡",
+      "chinese": "提倡",
+      "unit": 1,
+      "group": 3,
+      "tag": "verbs"
+    },
+    {
+      "word": "afford",
+      "english": "afford",
+      "phonetic": "/əˈfɔrd/",
+      "meaning": "负担得起",
+      "chinese": "负担得起",
+      "unit": 1,
+      "group": 3,
+      "tag": "verbs"
+    },
+    {
+      "word": "agency",
+      "english": "agency",
+      "phonetic": "/ˈeɪdʒənsi/",
+      "meaning": "机构",
+      "chinese": "机构",
+      "unit": 1,
+      "group": 3,
+      "tag": "society"
+    },
+    {
+      "word": "agenda",
+      "english": "agenda",
+      "phonetic": "/əˈdʒendə/",
+      "meaning": "议程",
+      "chinese": "议程",
+      "unit": 1,
+      "group": 3,
+      "tag": "work"
+    },
+    {
+      "word": "allocate",
+      "english": "allocate",
+      "phonetic": "/ˈæləkeɪt/",
+      "meaning": "分配",
+      "chinese": "分配",
+      "unit": 1,
+      "group": 3,
+      "tag": "verbs"
+    },
+    {
+      "word": "alter",
+      "english": "alter",
+      "phonetic": "/ˈɔltər/",
+      "meaning": "改变",
+      "chinese": "改变",
+      "unit": 1,
+      "group": 4,
+      "tag": "verbs"
+    },
+    {
+      "word": "ambiguous",
+      "english": "ambiguous",
+      "phonetic": "/æmˈbɪɡjuəs/",
+      "meaning": "含糊的",
+      "chinese": "含糊的",
+      "unit": 1,
+      "group": 4,
+      "tag": "academic"
+    },
+    {
+      "word": "ambition",
+      "english": "ambition",
+      "phonetic": "/æmˈbɪʃn/",
+      "meaning": "抱负",
+      "chinese": "抱负",
+      "unit": 1,
+      "group": 4,
+      "tag": "mind"
+    },
+    {
+      "word": "analyze",
+      "english": "analyze",
+      "phonetic": "/ˈænəlaɪz/",
+      "meaning": "分析",
+      "chinese": "分析",
+      "unit": 1,
+      "group": 4,
+      "tag": "academic"
+    },
+    {
+      "word": "annual",
+      "english": "annual",
+      "phonetic": "/ˈænjuəl/",
+      "meaning": "每年的",
+      "chinese": "每年的",
+      "unit": 1,
+      "group": 4,
+      "tag": "time"
+    },
+    {
+      "word": "anticipate",
+      "english": "anticipate",
+      "phonetic": "/ænˈtɪsɪpeɪt/",
+      "meaning": "预期",
+      "chinese": "预期",
+      "unit": 1,
+      "group": 4,
+      "tag": "verbs"
+    },
+    {
+      "word": "apparent",
+      "english": "apparent",
+      "phonetic": "/əˈpærənt/",
+      "meaning": "明显的",
+      "chinese": "明显的",
+      "unit": 1,
+      "group": 4,
+      "tag": "academic"
+    },
+    {
+      "word": "appeal",
+      "english": "appeal",
+      "phonetic": "/əˈpil/",
+      "meaning": "呼吁；吸引",
+      "chinese": "呼吁；吸引",
+      "unit": 2,
+      "group": 5,
+      "tag": "verbs"
+    },
+    {
+      "word": "appetite",
+      "english": "appetite",
+      "phonetic": "/ˈæpɪtaɪt/",
+      "meaning": "食欲",
+      "chinese": "食欲",
+      "unit": 2,
+      "group": 5,
+      "tag": "body"
+    },
+    {
+      "word": "applaud",
+      "english": "applaud",
+      "phonetic": "/əˈplɔd/",
+      "meaning": "鼓掌",
+      "chinese": "鼓掌",
+      "unit": 2,
+      "group": 5,
+      "tag": "verbs"
+    },
+    {
+      "word": "appoint",
+      "english": "appoint",
+      "phonetic": "/əˈpɔɪnt/",
+      "meaning": "任命",
+      "chinese": "任命",
+      "unit": 2,
+      "group": 5,
+      "tag": "verbs"
+    },
+    {
+      "word": "appreciate",
+      "english": "appreciate",
+      "phonetic": "/əˈpriʃieɪt/",
+      "meaning": "感激；欣赏",
+      "chinese": "感激；欣赏",
+      "unit": 2,
+      "group": 5,
+      "tag": "verbs"
+    },
+    {
+      "word": "approach",
+      "english": "approach",
+      "phonetic": "/əˈproʊtʃ/",
+      "meaning": "接近；方法",
+      "chinese": "接近；方法",
+      "unit": 2,
+      "group": 5,
+      "tag": "academic"
+    },
+    {
+      "word": "appropriate",
+      "english": "appropriate",
+      "phonetic": "/əˈproʊpriət/",
+      "meaning": "合适的",
+      "chinese": "合适的",
+      "unit": 2,
+      "group": 5,
+      "tag": "academic"
+    },
+    {
+      "word": "approve",
+      "english": "approve",
+      "phonetic": "/əˈpruv/",
+      "meaning": "批准",
+      "chinese": "批准",
+      "unit": 2,
+      "group": 6,
+      "tag": "verbs"
+    },
+    {
+      "word": "arbitrary",
+      "english": "arbitrary",
+      "phonetic": "/ˈɑrbɪtreri/",
+      "meaning": "任意的",
+      "chinese": "任意的",
+      "unit": 2,
+      "group": 6,
+      "tag": "academic"
+    },
+    {
+      "word": "arise",
+      "english": "arise",
+      "phonetic": "/əˈraɪz/",
+      "meaning": "出现",
+      "chinese": "出现",
+      "unit": 2,
+      "group": 6,
+      "tag": "verbs"
+    },
+    {
+      "word": "aspect",
+      "english": "aspect",
+      "phonetic": "/ˈæspekt/",
+      "meaning": "方面",
+      "chinese": "方面",
+      "unit": 2,
+      "group": 6,
+      "tag": "academic"
+    },
+    {
+      "word": "assemble",
+      "english": "assemble",
+      "phonetic": "/əˈsembl/",
+      "meaning": "集合；装配",
+      "chinese": "集合；装配",
+      "unit": 2,
+      "group": 6,
+      "tag": "verbs"
+    },
+    {
+      "word": "assess",
+      "english": "assess",
+      "phonetic": "/əˈses/",
+      "meaning": "评估",
+      "chinese": "评估",
+      "unit": 2,
+      "group": 6,
+      "tag": "academic"
+    },
+    {
+      "word": "assign",
+      "english": "assign",
+      "phonetic": "/əˈsaɪn/",
+      "meaning": "分配；指定",
+      "chinese": "分配；指定",
+      "unit": 2,
+      "group": 6,
+      "tag": "verbs"
+    },
+    {
+      "word": "assist",
+      "english": "assist",
+      "phonetic": "/əˈsɪst/",
+      "meaning": "协助",
+      "chinese": "协助",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "assume",
+      "english": "assume",
+      "phonetic": "/əˈsum/",
+      "meaning": "假定",
+      "chinese": "假定",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "assure",
+      "english": "assure",
+      "phonetic": "/əˈʃʊr/",
+      "meaning": "保证",
+      "chinese": "保证",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "astonish",
+      "english": "astonish",
+      "phonetic": "/əˈstɑnɪʃ/",
+      "meaning": "使惊讶",
+      "chinese": "使惊讶",
+      "unit": 2,
+      "group": 7,
+      "tag": "feelings"
+    },
+    {
+      "word": "attach",
+      "english": "attach",
+      "phonetic": "/əˈtætʃ/",
+      "meaning": "附上",
+      "chinese": "附上",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "attain",
+      "english": "attain",
+      "phonetic": "/əˈteɪn/",
+      "meaning": "达到",
+      "chinese": "达到",
+      "unit": 2,
+      "group": 7,
+      "tag": "verbs"
+    },
+    {
+      "word": "attitude",
+      "english": "attitude",
+      "phonetic": "/ˈætɪtud/",
+      "meaning": "态度",
+      "chinese": "态度",
+      "unit": 2,
+      "group": 7,
+      "tag": "mind"
+    },
+    {
+      "word": "attract",
+      "english": "attract",
+      "phonetic": "/əˈtrækt/",
+      "meaning": "吸引",
+      "chinese": "吸引",
+      "unit": 2,
+      "group": 8,
+      "tag": "verbs"
+    },
+    {
+      "word": "authority",
+      "english": "authority",
+      "phonetic": "/əˈθɔrəti/",
+      "meaning": "权威；当局",
+      "chinese": "权威；当局",
+      "unit": 2,
+      "group": 8,
+      "tag": "society"
+    },
+    {
+      "word": "available",
+      "english": "available",
+      "phonetic": "/əˈveɪləbl/",
+      "meaning": "可用的",
+      "chinese": "可用的",
+      "unit": 2,
+      "group": 8,
+      "tag": "academic"
+    },
+    {
+      "word": "aware",
+      "english": "aware",
+      "phonetic": "/əˈwer/",
+      "meaning": "意识到的",
+      "chinese": "意识到的",
+      "unit": 2,
+      "group": 8,
+      "tag": "mind"
+    },
+    {
+      "word": "awkward",
+      "english": "awkward",
+      "phonetic": "/ˈɔkwərd/",
+      "meaning": "尴尬的；笨拙的",
+      "chinese": "尴尬的；笨拙的",
+      "unit": 2,
+      "group": 8,
+      "tag": "feelings"
+    },
+    {
+      "word": "barrier",
+      "english": "barrier",
+      "phonetic": "/ˈbæriər/",
+      "meaning": "障碍",
+      "chinese": "障碍",
+      "unit": 2,
+      "group": 8,
+      "tag": "abstract"
+    },
+    {
+      "word": "behalf",
+      "english": "behalf",
+      "phonetic": "/bɪˈhæf/",
+      "meaning": "代表",
+      "chinese": "代表",
+      "unit": 2,
+      "group": 8,
+      "tag": "talk"
+    },
+    {
+      "word": "behave",
+      "english": "behave",
+      "phonetic": "/bɪˈheɪv/",
+      "meaning": "表现",
+      "chinese": "表现",
+      "unit": 3,
+      "group": 9,
+      "tag": "verbs"
+    },
+    {
+      "word": "beneficial",
+      "english": "beneficial",
+      "phonetic": "/ˌbenɪˈfɪʃl/",
+      "meaning": "有益的",
+      "chinese": "有益的",
+      "unit": 3,
+      "group": 9,
+      "tag": "academic"
+    },
+    {
+      "word": "bias",
+      "english": "bias",
+      "phonetic": "/ˈbaɪəs/",
+      "meaning": "偏见",
+      "chinese": "偏见",
+      "unit": 3,
+      "group": 9,
+      "tag": "mind"
+    },
+    {
+      "word": "bond",
+      "english": "bond",
+      "phonetic": "/bɑnd/",
+      "meaning": "纽带；债券",
+      "chinese": "纽带；债券",
+      "unit": 3,
+      "group": 9,
+      "tag": "society"
+    },
+    {
+      "word": "boost",
+      "english": "boost",
+      "phonetic": "/bust/",
+      "meaning": "促进",
+      "chinese": "促进",
+      "unit": 3,
+      "group": 9,
+      "tag": "verbs"
+    },
+    {
+      "word": "boundary",
+      "english": "boundary",
+      "phonetic": "/ˈbaʊndri/",
+      "meaning": "边界",
+      "chinese": "边界",
+      "unit": 3,
+      "group": 9,
+      "tag": "space"
+    },
+    {
+      "word": "brief",
+      "english": "brief",
+      "phonetic": "/brif/",
+      "meaning": "简短的",
+      "chinese": "简短的",
+      "unit": 3,
+      "group": 9,
+      "tag": "adj"
+    },
+    {
+      "word": "budget",
+      "english": "budget",
+      "phonetic": "/ˈbʌdʒɪt/",
+      "meaning": "预算",
+      "chinese": "预算",
+      "unit": 3,
+      "group": 10,
+      "tag": "work"
+    },
+    {
+      "word": "capable",
+      "english": "capable",
+      "phonetic": "/ˈkeɪpəbl/",
+      "meaning": "有能力的",
+      "chinese": "有能力的",
+      "unit": 3,
+      "group": 10,
+      "tag": "mind"
+    },
+    {
+      "word": "capacity",
+      "english": "capacity",
+      "phonetic": "/kəˈpæsəti/",
+      "meaning": "容量；能力",
+      "chinese": "容量；能力",
+      "unit": 3,
+      "group": 10,
+      "tag": "academic"
+    },
+    {
+      "word": "capture",
+      "english": "capture",
+      "phonetic": "/ˈkæptʃər/",
+      "meaning": "捕获",
+      "chinese": "捕获",
+      "unit": 3,
+      "group": 10,
+      "tag": "verbs"
+    },
+    {
+      "word": "category",
+      "english": "category",
+      "phonetic": "/ˈkætəɡɔri/",
+      "meaning": "类别",
+      "chinese": "类别",
+      "unit": 3,
+      "group": 10,
+      "tag": "academic"
+    },
+    {
+      "word": "cease",
+      "english": "cease",
+      "phonetic": "/sis/",
+      "meaning": "停止",
+      "chinese": "停止",
+      "unit": 3,
+      "group": 10,
+      "tag": "verbs"
+    },
+    {
+      "word": "celebrate",
+      "english": "celebrate",
+      "phonetic": "/ˈselɪbreɪt/",
+      "meaning": "庆祝",
+      "chinese": "庆祝",
+      "unit": 3,
+      "group": 10,
+      "tag": "verbs"
+    },
+    {
+      "word": "circumstance",
+      "english": "circumstance",
+      "phonetic": "/ˈsɜrkəmstæns/",
+      "meaning": "情形",
+      "chinese": "情形",
+      "unit": 3,
+      "group": 11,
+      "tag": "abstract"
+    },
+    {
+      "word": "cite",
+      "english": "cite",
+      "phonetic": "/saɪt/",
+      "meaning": "引用",
+      "chinese": "引用",
+      "unit": 3,
+      "group": 11,
+      "tag": "academic"
+    },
+    {
+      "word": "civil",
+      "english": "civil",
+      "phonetic": "/ˈsɪvl/",
+      "meaning": "公民的；文明的",
+      "chinese": "公民的；文明的",
+      "unit": 3,
+      "group": 11,
+      "tag": "society"
+    },
+    {
+      "word": "clarify",
+      "english": "clarify",
+      "phonetic": "/ˈklærəfaɪ/",
+      "meaning": "澄清",
+      "chinese": "澄清",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "classic",
+      "english": "classic",
+      "phonetic": "/ˈklæsɪk/",
+      "meaning": "经典的",
+      "chinese": "经典的",
+      "unit": 3,
+      "group": 11,
+      "tag": "arts"
+    },
+    {
+      "word": "coincide",
+      "english": "coincide",
+      "phonetic": "/ˌkoʊɪnˈsaɪd/",
+      "meaning": "同时发生",
+      "chinese": "同时发生",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "collapse",
+      "english": "collapse",
+      "phonetic": "/kəˈlæps/",
+      "meaning": "倒塌",
+      "chinese": "倒塌",
+      "unit": 3,
+      "group": 11,
+      "tag": "verbs"
+    },
+    {
+      "word": "colleague",
+      "english": "colleague",
+      "phonetic": "/ˈkɑliɡ/",
+      "meaning": "同事",
+      "chinese": "同事",
+      "unit": 3,
+      "group": 12,
+      "tag": "work"
+    },
+    {
+      "word": "commence",
+      "english": "commence",
+      "phonetic": "/kəˈmens/",
+      "meaning": "开始",
+      "chinese": "开始",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "comment",
+      "english": "comment",
+      "phonetic": "/ˈkɑment/",
+      "meaning": "评论",
+      "chinese": "评论",
+      "unit": 3,
+      "group": 12,
+      "tag": "talk"
+    },
+    {
+      "word": "commit",
+      "english": "commit",
+      "phonetic": "/kəˈmɪt/",
+      "meaning": "承诺；犯（错）",
+      "chinese": "承诺；犯（错）",
+      "unit": 3,
+      "group": 12,
+      "tag": "verbs"
+    },
+    {
+      "word": "commodity",
+      "english": "commodity",
+      "phonetic": "/kəˈmɑdəti/",
+      "meaning": "商品",
+      "chinese": "商品",
+      "unit": 3,
+      "group": 12,
+      "tag": "work"
+    },
+    {
+      "word": "communicate",
+      "english": "communicate",
+      "phonetic": "/kəˈmjunɪkeɪt/",
+      "meaning": "交流",
+      "chinese": "交流",
+      "unit": 3,
+      "group": 12,
+      "tag": "talk"
+    },
+    {
+      "word": "community",
+      "english": "community",
+      "phonetic": "/kəˈmjunəti/",
+      "meaning": "社区",
+      "chinese": "社区",
+      "unit": 3,
+      "group": 12,
+      "tag": "society"
+    }
+  ]
+}

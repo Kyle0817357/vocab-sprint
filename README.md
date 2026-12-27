@@ -17,6 +17,14 @@ Vocab Sprint 帮助学习者和陪练老师完成结构化速记：先筛选熟�
 | --- | --- |
 | ![Seven-word shuttle session](docs/screenshots/session_shuttle_desktop.png) | ![Spaced review stage](docs/screenshots/review_phone.png) |
 
+| Wordbank import · 词库导入 | Print center · 打印中心 |
+| --- | --- |
+| ![Wordbank manager on desktop](docs/screenshots/import_desktop.png) | ![Print center on desktop](docs/screenshots/print_desktop.png) |
+
+| Learning report · 学情报告 |
+| --- |
+| ![Learning report on phone](docs/screenshots/report_phone.png) |
+
 ## Pedagogy / 教学法
 
 The engine follows a public, classroom-friendly memory workflow:
@@ -28,7 +36,9 @@ The engine follows a public, classroom-friendly memory workflow:
 5. **Progressive shuffle / 乱序混推** — randomized rapid review across 7 → 14 → 28 → 42 → 84 words, with accuracy and misses.
 6. **Unit check & mistake queue / 单词检查与错词本** — mark unmastered words; they move to the front of review.
 7. **Spaced repetition / 抗遗忘复习** — offline intervals of 5m, 30m, 12h, 1d, 2d, 4d, 7d, 15d.
-8. **Printables / 打印** — bilingual word strips and an 84-word English-to-Chinese dictation sheet.
+8. **Printables / 打印** — classroom dictation sheets with an optional answer key, plus 7-word anti-forgetting strips.
+9. **Wordbank manager / 词库管理** — switch among three built-in 84-word sample banks or import CSV / TSV / JSON after a preview.
+10. **Learning report / 学情报告** — mastery, streak, Top-10 hard words, parent summary copy, speech settings, and local JSON backup.
 
 This repository implements the open pedagogy and software engine only. Bring your own word lists.
 
@@ -42,7 +52,7 @@ flowchart TB
   TTS[TTS / optional audio]
   PDF[PDF export]
   DB[(SQLite)]
-  BANK[CSV / JSON word banks]
+  BANK[CSV / TSV / JSON word banks]
 
   UI --> CTRL
   CTRL --> ENG
@@ -59,7 +69,7 @@ flowchart TB
 | State | `lib/state/app_controller.dart` | Session flow, stats, persistence |
 | Engines | `lib/core` | 7-28-168 grouping, shuttle, shuffle, SRS, import |
 | Data | `lib/data` | Models, SQLite store, in-memory test store |
-| Assets | `assets/wordbanks` | Open 84-word sample bank |
+| Assets | `assets/wordbanks` | Three open 84-word sample banks |
 
 ## Word-bank format / 词库格式
 
@@ -68,16 +78,19 @@ flowchart TB
 Header row required. Extra columns are ignored.
 
 ```csv
-english,chinese,phonetic,audio,tag
-apple,苹果,/ˈæpl/,,everyday
-river,河流,/ˈrɪvər/,,everyday
+word,phonetic,meaning,unit,group
+apple,/ˈæpl/,苹果,1,1
+river,/ˈrɪvər/,河流,1,1
 ```
+
+The downloadable template starts with a UTF-8 BOM so Windows Excel keeps Chinese glosses readable. TSV files with the same columns are also accepted.
 
 Accepted header aliases:
 
 - `english` / `word` / `en`
 - `chinese` / `meaning` / `zh` / `cn`
 - `phonetic` / `ipa`
+- `unit` / `group` (optional)
 - `audio` (optional file path or URL)
 - `tag` (optional)
 
@@ -100,7 +113,13 @@ Accepted header aliases:
 
 A bare JSON array of word objects is also accepted. `english` and `chinese` are required.
 
-The bundled sample bank (`assets/wordbanks/sample_open_bank.json`) contains 84 self-authored common English words in 3 units, so 7 / 14 / 28 / 42 / 84 drills work out of the box.
+Three bundled sample banks ship with the app, each containing 84 self-authored words in 3 units / 12 groups:
+
+- `assets/wordbanks/elementary_core.json` — 小学核心基础（示例 84 词）
+- `assets/wordbanks/middle_school_core.json` — 初中高频核心（示例 84 词）
+- `assets/wordbanks/high_school_cet4.json` — 高中与四级基础（示例 84 词）
+
+`sample_open_bank.json` remains as an alias of the elementary bank.
 
 ## Download / 下载
 
@@ -135,7 +154,7 @@ The Windows release bundle is written to `build/windows/x64/runner/Release/` and
 
 ```
 lib/                 Flutter application
-assets/wordbanks/    Sample CSV/JSON banks
+assets/wordbanks/    Sample CSV/JSON banks for elementary, middle school, and CET-4
 assets/fonts/        Noto Sans SC for PDF Chinese
 test/                Unit and widget tests
 android/ windows/    Platform runners
@@ -144,11 +163,17 @@ android/ windows/    Platform runners
 
 ## Roadmap / 路线图
 
-**v0.1 (this release)**  
+**v0.3 (this release)**  
+Three built-in 84-word banks, Excel-friendly import preview, classroom print center, learning report, parent summary, speech settings, and local JSON backup/restore.
+
+**v0.2**  
+Material 3 classroom UI, adaptive navigation, and responsive phone / tablet / desktop layouts.
+
+**v0.1**  
 Local import, 7-28-168 sessions, familiar filter, 3-tap cards, shuttle loop, progressive shuffle, unit check, spaced review, dashboard, PDF export.
 
 **Next**  
-On-device dictation mode, three-pass review reading, optional teacher progress view, additional openly licensed banks.
+On-device dictation mode, three-pass review reading, additional openly licensed banks.
 
 **Later**  
 Practice games, pronunciation scoring, multi-device sync.
