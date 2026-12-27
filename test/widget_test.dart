@@ -1,51 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vocab_sprint/app.dart';
-import 'package:vocab_sprint/data/memory_store.dart';
 import 'package:vocab_sprint/data/models.dart';
 import 'package:vocab_sprint/screens/familiar_filter_screen.dart';
 import 'package:vocab_sprint/screens/word_check_screen.dart';
 import 'package:vocab_sprint/services/speech_service.dart';
-import 'package:vocab_sprint/state/app_controller.dart';
 import 'package:vocab_sprint/widgets/word_card.dart';
 
-Future<AppController> seededController() async {
-  final store = MemoryVocabStore();
-  final controller = AppController(
-    store: store,
-    clock: () => DateTime.utc(2026, 12, 27, 9),
-  );
-  await store.init();
-  final words = [
-    for (var i = 0; i < 28; i++)
-      VocabWord(
-        id: 'w$i',
-        english: 'word$i',
-        chinese: '义$i',
-        phonetic: '/w$i/',
-        order: i,
-      ),
-  ];
-  await store.upsertBank(
-    WordBank(
-      id: 'demo',
-      name: 'Demo Bank',
-      source: 'test',
-      createdAt: DateTime.utc(2026, 12, 27),
-    ),
-    words,
-  );
-    await store.setActiveBankId('demo');
-    await controller.reload();
-    controller.loading = false;
-    return controller;
-}
+import 'support.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('dashboard shows learned vs total counts', (tester) async {
     final controller = await seededController();
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       VocabSprintApp(
         controller: controller,
@@ -53,9 +25,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Demo Bank'), findsOneWidget);
+    expect(find.text('Demo Bank'), findsWidgets);
     expect(find.byKey(const Key('dashboard-progress')), findsOneWidget);
-    expect(find.textContaining('Learned 0 / 28'), findsOneWidget);
+    expect(find.textContaining('0 / 28'), findsWidgets);
+    expect(find.text('熟词'), findsOneWidget);
+    expect(find.text('已学'), findsWidgets);
+    expect(find.text('待巩固'), findsOneWidget);
+    expect(find.text('未学'), findsOneWidget);
+    expect(find.byKey(const Key('checkin-strip')), findsOneWidget);
   });
 
   testWidgets('familiar-word filter toggles a unit word', (tester) async {
@@ -67,9 +44,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('familiar-filter-hint')), findsOneWidget);
+    expect(find.text('义0'), findsNothing);
+    await tester.tap(find.byKey(const Key('familiar-row-word0')));
+    await tester.pumpAndSettle();
+    expect(find.text('义0'), findsOneWidget);
     await tester.tap(find.byKey(const Key('familiar-word0')));
     await tester.pumpAndSettle();
     expect(controller.stateOf('w0').isFamiliar, isTrue);
+    expect(find.textContaining('已选熟词  1'), findsOneWidget);
   });
 
   testWidgets('three-tap card reveals then hides the meaning', (tester) async {
@@ -110,8 +92,8 @@ void main() {
     expect(find.byKey(const Key('word-check-hint')), findsOneWidget);
     await tester.tap(find.byKey(const Key('check-word0')));
     await tester.pumpAndSettle();
-    expect(find.text('Selected: 1'), findsOneWidget);
-    await tester.tap(find.text('Submit'));
+    expect(find.text('已选: 1'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('word-check-submit')));
     await tester.pumpAndSettle();
     expect(controller.stateOf('w0').mastery, WordMastery.unfamiliar);
   });

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/speech_service.dart';
 import '../state/app_controller.dart';
+import '../theme/app_theme.dart';
 import 'dashboard_screen.dart';
 import 'learn_screen.dart';
 import 'print_screen.dart';
@@ -50,45 +51,90 @@ class _HomeShellState extends State<HomeShell> {
     }
     if (controller.error != null) {
       return Scaffold(
-        body: Center(child: Text('Failed to start: ${controller.error}')),
+        body: Center(child: Text('启动失败：${controller.error}')),
       );
     }
 
     final pages = [
-      DashboardScreen(controller: controller, speech: widget.speech),
+      DashboardScreen(
+        controller: controller,
+        speech: widget.speech,
+        onOpenTab: (value) => setState(() => index = value),
+      ),
       LearnScreen(controller: controller, speech: widget.speech),
       ReviewScreen(controller: controller, speech: widget.speech),
       PrintScreen(controller: controller),
     ];
 
+    const destinations = [
+      (Icons.insights_outlined, Icons.insights, '首页'),
+      (Icons.menu_book_outlined, Icons.menu_book, '学习'),
+      (Icons.replay_outlined, Icons.replay, '复习'),
+      (Icons.print_outlined, Icons.print, '打印'),
+    ];
+
+    final useRail = AppBreakpoints.useRail(context);
+    final body = IndexedStack(index: index, children: pages);
+
+    if (useRail) {
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: index,
+              onDestinationSelected: (value) => setState(() => index = value),
+              labelType: NavigationRailLabelType.all,
+              leading: const Padding(
+                padding: EdgeInsets.only(top: 12, bottom: 16),
+                child: _BrandMark(),
+              ),
+              destinations: [
+                for (final item in destinations)
+                  NavigationRailDestination(
+                    icon: Icon(item.$1),
+                    selectedIcon: Icon(item.$2),
+                    label: Text(item.$3),
+                  ),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
-      body: pages[index],
+      body: body,
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (value) => setState(() => index = value),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.insights_outlined),
-            selectedIcon: Icon(Icons.insights),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: 'Learn',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.replay_outlined),
-            selectedIcon: Icon(Icons.replay),
-            label: 'Review',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.print_outlined),
-            selectedIcon: Icon(Icons.print),
-            label: 'Print',
-          ),
+        destinations: [
+          for (final item in destinations)
+            NavigationDestination(
+              icon: Icon(item.$1),
+              selectedIcon: Icon(item.$2),
+              label: item.$3,
+            ),
         ],
       ),
+    );
+  }
+}
+
+class _BrandMark extends StatelessWidget {
+  const _BrandMark();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: AppColors.teal,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: const Icon(Icons.bolt, color: Colors.white),
     );
   }
 }

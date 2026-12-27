@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/models.dart';
+import '../theme/app_theme.dart';
 
 enum CardTapStage { prompt, spoken, meaning, recall }
 
@@ -53,14 +54,14 @@ class ThreeTapWordCardState extends State<ThreeTapWordCard> {
     switch (stage) {
       case CardTapStage.prompt:
         return widget.mode == StudyMode.tutor
-            ? 'Tap 1 · Play pronunciation  ·  第1击发音'
-            : 'Tap to hear the word  ·  点击听发音';
+            ? '第 1 击 · 播放发音'
+            : '点击听发音';
       case CardTapStage.spoken:
-        return 'Tap 2 · Show Chinese meaning  ·  第2击显示中文';
+        return '第 2 击 · 显示中文';
       case CardTapStage.meaning:
-        return 'Tap 3 · Hide meaning and recall  ·  第3击隐义回忆';
+        return '第 3 击 · 隐藏释义并回忆';
       case CardTapStage.recall:
-        return 'Meaning hidden · recall, then tap to hear again  ·  隐义回忆';
+        return '释义已隐藏 · 先回忆，再点击重听';
     }
   }
 
@@ -69,22 +70,41 @@ class ThreeTapWordCardState extends State<ThreeTapWordCard> {
     final theme = Theme.of(context);
     final showMeaning = stage == CardTapStage.meaning;
     return Material(
-      color: theme.colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(24),
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(28),
       child: InkWell(
         key: const Key('three-tap-card'),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(28),
         onTap: handleTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: AppColors.line),
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFFFFFFF), Color(0xFFF3FAF7)],
+            ),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: IconButton.filledTonal(
+                  tooltip: '播放发音',
+                  onPressed: () => widget.onSpeak(),
+                  icon: const Icon(Icons.volume_up_rounded),
+                ),
+              ),
               Text(
                 widget.word.english,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.displaySmall?.copyWith(
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
                 ),
               ),
               if (widget.word.phonetic != null) ...[
@@ -92,25 +112,39 @@ class ThreeTapWordCardState extends State<ThreeTapWordCard> {
                 Text(
                   widget.word.phonetic!,
                   style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.primary,
+                    color: AppColors.teal,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
               const SizedBox(height: 20),
               AnimatedOpacity(
                 duration: const Duration(milliseconds: 180),
-                opacity: showMeaning ? 1 : 0,
+                opacity: showMeaning ? 1 : 0.35,
                 child: Text(
                   showMeaning ? widget.word.chinese : '••••',
                   key: Key(showMeaning ? 'meaning-visible' : 'meaning-hidden'),
-                  style: theme.textTheme.headlineSmall,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: showMeaning ? AppColors.ink : AppColors.slate,
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
-              Text(
-                hint,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium,
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.tealSoft,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  hint,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppColors.tealDeep,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ],
           ),

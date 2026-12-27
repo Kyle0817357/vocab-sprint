@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Polished the classroom UI with a light Material 3 theme, adaptive navigation, and workflow screens for familiar-word screening, 7-word shuttle teaching, shuffle drills, unit checks, and spaced review.
+- Added responsive layout tests for phone, tablet, and desktop viewports, plus README screenshots of the updated screens.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

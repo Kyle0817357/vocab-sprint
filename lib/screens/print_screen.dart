@@ -3,6 +3,7 @@ import 'package:printing/printing.dart';
 
 import '../services/pdf_export.dart';
 import '../state/app_controller.dart';
+import '../theme/app_theme.dart';
 
 class PrintScreen extends StatefulWidget {
   const PrintScreen({super.key, required this.controller});
@@ -35,11 +36,9 @@ class _PrintScreenState extends State<PrintScreen> {
               title: 'Vocab Sprint word strips · 单词纸条',
             );
       await Printing.layoutPdf(onLayout: (_) async => bytes);
-      setState(() => _status = dictation
-          ? 'Dictation worksheet ready.'
-          : 'Word strips ready.');
+      setState(() => _status = dictation ? '默写纸已准备好。' : '单词纸条已准备好。');
     } catch (error) {
-      setState(() => _status = 'Export failed: $error');
+      setState(() => _status = '导出失败：$error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -49,31 +48,53 @@ class _PrintScreenState extends State<PrintScreen> {
   Widget build(BuildContext context) {
     final count = widget.controller.words.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Print  ·  打印')),
+      appBar: AppBar(title: const Text('打印')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          Text('Active bank: ${widget.controller.activeBank?.name ?? '-'}'),
-          Text('$count words available'),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.line),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.controller.activeBank?.name ?? '未选择词库',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                ),
+                const SizedBox(height: 4),
+                Text('$count 个单词可用于打印'),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: _busy ? null : () => _export(dictation: false),
             icon: const Icon(Icons.content_cut),
-            label: const Text('Export word strips  ·  纸条（英+中）'),
+            label: const Text('导出单词纸条（英+中）'),
           ),
           const SizedBox(height: 12),
           FilledButton.tonalIcon(
             onPressed: _busy ? null : () => _export(dictation: true),
             icon: const Icon(Icons.edit_note),
-            label: const Text('Export 84-word dictation  ·  默写纸'),
+            label: const Text('导出 84 词默写纸'),
           ),
           const SizedBox(height: 16),
           if (_busy) const LinearProgressIndicator(),
           if (_status != null) Text(_status!),
           const SizedBox(height: 16),
-          const Text(
-            'Word strips print English and Chinese for cutting practice. '
-            'The dictation sheet lists up to 84 English words with blank lines for Chinese meanings.',
+          Text(
+            '纸条同时打印英文和中文，方便剪开练习。默写纸列出最多 84 个英文单词，并留下中文填写空行。',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.slate,
+                  height: 1.45,
+                ),
           ),
         ],
       ),

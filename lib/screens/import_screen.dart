@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_controller.dart';
+import '../theme/app_theme.dart';
 
 class ImportScreen extends StatefulWidget {
   const ImportScreen({super.key, required this.controller});
@@ -41,10 +42,10 @@ class _ImportScreenState extends State<ImportScreen> {
       setState(() {
         _message = imported.words.isEmpty
             ? imported.issues.map((issue) => issue.message).join('\n')
-            : 'Imported ${imported.words.length} words into ${imported.name}.';
+            : '已导入 ${imported.words.length} 词到 ${imported.name}。';
       });
     } catch (error) {
-      setState(() => _message = 'Import failed: $error');
+      setState(() => _message = '导入失败：$error');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -53,27 +54,33 @@ class _ImportScreenState extends State<ImportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Import word bank')),
-      body: Padding(
+      appBar: AppBar(title: const Text('导入词库')),
+      body: ListView(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              'CSV columns: english, chinese, phonetic, audio, tag\n'
-              'JSON: {"name":"...","words":[{"english":"...","chinese":"..."}]}',
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppColors.line),
             ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: _busy ? null : _pick,
-              icon: const Icon(Icons.folder_open),
-              label: const Text('Choose CSV or JSON'),
+            child: const Text(
+              'CSV 列：english, chinese, phonetic, audio, tag\n'
+              'JSON：{"name":"...","words":[{"english":"...","chinese":"..."}]}',
+              style: TextStyle(height: 1.5),
             ),
-            const SizedBox(height: 16),
-            if (_busy) const LinearProgressIndicator(),
-            if (_message != null) Text(_message!),
-          ],
-        ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: _busy ? null : _pick,
+            icon: const Icon(Icons.folder_open),
+            label: const Text('选择 CSV 或 JSON'),
+          ),
+          const SizedBox(height: 16),
+          if (_busy) const LinearProgressIndicator(),
+          if (_message != null) Text(_message!),
+        ],
       ),
     );
   }

@@ -178,6 +178,7 @@ class DashboardStats {
     required this.masteredCount,
     required this.unfamiliarCount,
     required this.unlearnedCount,
+    required this.learningCount,
     required this.studyDuration,
     required this.reviewStreak,
     required this.dueReviewCount,
@@ -190,6 +191,7 @@ class DashboardStats {
   final int masteredCount;
   final int unfamiliarCount;
   final int unlearnedCount;
+  final int learningCount;
   final Duration studyDuration;
   final int reviewStreak;
   final int dueReviewCount;
